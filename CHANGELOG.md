@@ -11,6 +11,14 @@ Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to
 
 ### Added
 ### Changed
+
+- Changed convergence test in `BaseLinker.solve_t()` to check absolute
+  differences, rather than squared differences. This makes the convergence
+  check consistent with the one in `BaseModel`. Note that this also increases
+  the stringency of the convergence test. Linkers may take longer to solve than
+  before, and could now raise a `NonConvergenceError` (requiring either
+  reordering of the solution or increasing the maximum number of iterations).
+
 ### Deprecated
 ### Removed
 ### Fixed
