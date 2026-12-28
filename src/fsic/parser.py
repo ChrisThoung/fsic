@@ -21,19 +21,19 @@ string):
 and convert it to the corresponding Python code:
 
     class Model(BaseModel):
-        ENDOGENOUS: List[str] = ['Y']
-        EXOGENOUS: List[str] = ['C', 'I', 'G']
+        ENDOGENOUS: list[str] = ['Y']
+        EXOGENOUS: list[str] = ['C', 'I', 'G']
 
-        PARAMETERS: List[str] = []
-        ERRORS: List[str] = []
+        PARAMETERS: list[str] = []
+        ERRORS: list[str] = []
 
-        NAMES: List[str] = ENDOGENOUS + EXOGENOUS + PARAMETERS + ERRORS
-        CHECK: List[str] = ENDOGENOUS
+        NAMES: list[str] = ENDOGENOUS + EXOGENOUS + PARAMETERS + ERRORS
+        CHECK: list[str] = ENDOGENOUS
 
         LAGS: int = 0
         LEADS: int = 0
 
-        def _evaluate(self, t: int, *, errors: str = 'raise', iteration: Optional[int] = None, **kwargs: Any) -> None:
+        def _evaluate(self, t: int, *, errors: str = 'raise', iteration: int | None = None, **kwargs: Any) -> None:
             # Y[t] = C[t] + I[t] + G[t]
             self._Y[t] = self._C[t] + self._I[t] + self._G[t]
 
@@ -76,19 +76,19 @@ and to then convert those symbols into the final class definition, whether:
     >>> print(model_definition)
 
     class Model(BaseModel):
-        ENDOGENOUS: List[str] = ['Y']
-        EXOGENOUS: List[str] = ['C', 'I', 'G']
+        ENDOGENOUS: list[str] = ['Y']
+        EXOGENOUS: list[str] = ['C', 'I', 'G']
 
-        PARAMETERS: List[str] = []
-        ERRORS: List[str] = []
+        PARAMETERS: list[str] = []
+        ERRORS: list[str] = []
 
-        NAMES: List[str] = ENDOGENOUS + EXOGENOUS + PARAMETERS + ERRORS
-        CHECK: List[str] = ENDOGENOUS
+        NAMES: list[str] = ENDOGENOUS + EXOGENOUS + PARAMETERS + ERRORS
+        CHECK: list[str] = ENDOGENOUS
 
         LAGS: int = 0
         LEADS: int = 0
 
-        def _evaluate(self, t: int, *, errors: str = 'raise', iteration: Optional[int] = None, **kwargs: Any) -> None:
+        def _evaluate(self, t: int, *, errors: str = 'raise', iteration: int | None = None, **kwargs: Any) -> None:
             # Y[t] = C[t] + I[t] + G[t]
             self._Y[t] = self._C[t] + self._I[t] + self._G[t]
 
@@ -105,9 +105,10 @@ import keyword
 import re
 import textwrap
 import warnings
-from collections.abc import Callable, Iterator  # fmt: skip
+from collections.abc import Callable, Iterator
 from re import Match
 from typing import (
+    Any,  # noqa: F401
     NamedTuple,
 )
 
@@ -760,27 +761,27 @@ def parse_model(model: str, *, check_syntax: bool = True) -> list[Symbol]:
 
 MODEL_TEMPLATE_TYPED = '''\
 class Model(BaseModel):
-    ENDOGENOUS: List[str] = {endogenous}
-    EXOGENOUS: List[str] = {exogenous}
+    ENDOGENOUS: list[str] = {endogenous}
+    EXOGENOUS: list[str] = {exogenous}
 
-    PARAMETERS: List[str] = {parameters}
-    ERRORS: List[str] = {errors}
+    PARAMETERS: list[str] = {parameters}
+    ERRORS: list[str] = {errors}
 
-    NAMES: List[str] = ENDOGENOUS + EXOGENOUS + PARAMETERS + ERRORS
-    CHECK: List[str] = ENDOGENOUS
+    NAMES: list[str] = ENDOGENOUS + EXOGENOUS + PARAMETERS + ERRORS
+    CHECK: list[str] = ENDOGENOUS
 
     LAGS: int = {lags}
     LEADS: int = {leads}
 
-    def solve_t_before(self, t: int, *, errors: str = 'raise', catch_first_error: bool = True, iteration: Optional[int] = None, **kwargs: Any) -> None:
+    def solve_t_before(self, t: int, *, errors: str = 'raise', catch_first_error: bool = True, iteration: int | None = None, **kwargs: Any) -> None:
         """Pre-solution method: This runs each period, before the iterative solution. Over-ride to implement custom behaviour."""
         pass
 
-    def solve_t_after(self, t: int, *, errors: str = 'raise', catch_first_error: bool = True, iteration: Optional[int] = None, **kwargs: Any) -> None:
+    def solve_t_after(self, t: int, *, errors: str = 'raise', catch_first_error: bool = True, iteration: int | None = None, **kwargs: Any) -> None:
         """Post-solution method: This runs each period, after the iterative solution. Over-ride to implement custom behaviour."""
         pass
 
-    def _evaluate(self, t: int, *, errors: str = 'raise', catch_first_error: bool = True, iteration: Optional[int] = None, **kwargs: Any) -> None:
+    def _evaluate(self, t: int, *, errors: str = 'raise', catch_first_error: bool = True, iteration: int | None = None, **kwargs: Any) -> None:
         """Evaluate the system of equations for the period at integer position `t` in the model's `span`.
 
         Parameters
@@ -941,19 +942,19 @@ if _ > 0:  # Ignore negative values
     # With type hints (default)
     >>> print(fsic.build_model_definition(symbols))
     class Model(BaseModel):
-        ENDOGENOUS: List[str] = ['Y']
-        EXOGENOUS: List[str] = ['C', 'I', 'G', 'X', 'M']
+        ENDOGENOUS: list[str] = ['Y']
+        EXOGENOUS: list[str] = ['C', 'I', 'G', 'X', 'M']
 
-        PARAMETERS: List[str] = []
-        ERRORS: List[str] = []
+        PARAMETERS: list[str] = []
+        ERRORS: list[str] = []
 
-        NAMES: List[str] = ENDOGENOUS + EXOGENOUS + PARAMETERS + ERRORS
-        CHECK: List[str] = ENDOGENOUS
+        NAMES: list[str] = ENDOGENOUS + EXOGENOUS + PARAMETERS + ERRORS
+        CHECK: list[str] = ENDOGENOUS
 
         LAGS: int = 0
         LEADS: int = 0
 
-        def _evaluate(self, t: int, *, errors: str = 'raise', iteration: Optional[int] = None, **kwargs: Any) -> None:
+        def _evaluate(self, t: int, *, errors: str = 'raise', iteration: int | None = None, **kwargs: Any) -> None:
             # Y[t] = C[t] + I[t] + G[t] + X[t] - M[t]
             self._Y[t] = self._C[t] + self._I[t] + self._G[t] + self._X[t] - self._M[t]
 
@@ -987,19 +988,19 @@ if _ > 0:  # Ignore negative values
 
     >>> print(fsic.build_model_definition(symbols, converter=custom_converter))
     class Model(BaseModel):
-        ENDOGENOUS: List[str] = ['Y']
-        EXOGENOUS: List[str] = ['C', 'I', 'G', 'X', 'M']
+        ENDOGENOUS: list[str] = ['Y']
+        EXOGENOUS: list[str] = ['C', 'I', 'G', 'X', 'M']
 
-        PARAMETERS: List[str] = []
-        ERRORS: List[str] = []
+        PARAMETERS: list[str] = []
+        ERRORS: list[str] = []
 
-        NAMES: List[str] = ENDOGENOUS + EXOGENOUS + PARAMETERS + ERRORS
-        CHECK: List[str] = ENDOGENOUS
+        NAMES: list[str] = ENDOGENOUS + EXOGENOUS + PARAMETERS + ERRORS
+        CHECK: list[str] = ENDOGENOUS
 
         LAGS: int = 0
         LEADS: int = 0
 
-        def _evaluate(self, t: int, *, errors: str = 'raise', iteration: Optional[int] = None, **kwargs: Any) -> None:
+        def _evaluate(self, t: int, *, errors: str = 'raise', iteration: int | None = None, **kwargs: Any) -> None:
             # Y[t] = C[t] + I[t] + G[t] + X[t] - M[t]
             _ = self._C[t] + self._I[t] + self._G[t] + self._X[t] - self._M[t]
             if _ > 0:  # Ignore negative values

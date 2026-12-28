@@ -2096,27 +2096,27 @@ class TestBuild(unittest.TestCase):
         # Test that a set of symbols with no endogenous variables still
         # successfully generates a class
         expected = '''class Model(BaseModel):
-    ENDOGENOUS: List[str] = []
-    EXOGENOUS: List[str] = ['C', 'G']
+    ENDOGENOUS: list[str] = []
+    EXOGENOUS: list[str] = ['C', 'G']
 
-    PARAMETERS: List[str] = []
-    ERRORS: List[str] = []
+    PARAMETERS: list[str] = []
+    ERRORS: list[str] = []
 
-    NAMES: List[str] = ENDOGENOUS + EXOGENOUS + PARAMETERS + ERRORS
-    CHECK: List[str] = ENDOGENOUS
+    NAMES: list[str] = ENDOGENOUS + EXOGENOUS + PARAMETERS + ERRORS
+    CHECK: list[str] = ENDOGENOUS
 
     LAGS: int = 0
     LEADS: int = 0
 
-    def solve_t_before(self, t: int, *, errors: str = 'raise', catch_first_error: bool = True, iteration: Optional[int] = None, **kwargs: Any) -> None:
+    def solve_t_before(self, t: int, *, errors: str = 'raise', catch_first_error: bool = True, iteration: int | None = None, **kwargs: Any) -> None:
         """Pre-solution method: This runs each period, before the iterative solution. Over-ride to implement custom behaviour."""
         pass
 
-    def solve_t_after(self, t: int, *, errors: str = 'raise', catch_first_error: bool = True, iteration: Optional[int] = None, **kwargs: Any) -> None:
+    def solve_t_after(self, t: int, *, errors: str = 'raise', catch_first_error: bool = True, iteration: int | None = None, **kwargs: Any) -> None:
         """Post-solution method: This runs each period, after the iterative solution. Over-ride to implement custom behaviour."""
         pass
 
-    def _evaluate(self, t: int, *, errors: str = 'raise', catch_first_error: bool = True, iteration: Optional[int] = None, **kwargs: Any) -> None:
+    def _evaluate(self, t: int, *, errors: str = 'raise', catch_first_error: bool = True, iteration: int | None = None, **kwargs: Any) -> None:
         """Evaluate the system of equations for the period at integer position `t` in the model's `span`.
 
         Parameters
@@ -2215,27 +2215,27 @@ class TestBuild(unittest.TestCase):
     def test_no_symbols(self):
         # Test that empty input generates an empty model template
         expected = '''class Model(BaseModel):
-    ENDOGENOUS: List[str] = []
-    EXOGENOUS: List[str] = []
+    ENDOGENOUS: list[str] = []
+    EXOGENOUS: list[str] = []
 
-    PARAMETERS: List[str] = []
-    ERRORS: List[str] = []
+    PARAMETERS: list[str] = []
+    ERRORS: list[str] = []
 
-    NAMES: List[str] = ENDOGENOUS + EXOGENOUS + PARAMETERS + ERRORS
-    CHECK: List[str] = ENDOGENOUS
+    NAMES: list[str] = ENDOGENOUS + EXOGENOUS + PARAMETERS + ERRORS
+    CHECK: list[str] = ENDOGENOUS
 
     LAGS: int = 0
     LEADS: int = 0
 
-    def solve_t_before(self, t: int, *, errors: str = 'raise', catch_first_error: bool = True, iteration: Optional[int] = None, **kwargs: Any) -> None:
+    def solve_t_before(self, t: int, *, errors: str = 'raise', catch_first_error: bool = True, iteration: int | None = None, **kwargs: Any) -> None:
         """Pre-solution method: This runs each period, before the iterative solution. Over-ride to implement custom behaviour."""
         pass
 
-    def solve_t_after(self, t: int, *, errors: str = 'raise', catch_first_error: bool = True, iteration: Optional[int] = None, **kwargs: Any) -> None:
+    def solve_t_after(self, t: int, *, errors: str = 'raise', catch_first_error: bool = True, iteration: int | None = None, **kwargs: Any) -> None:
         """Post-solution method: This runs each period, after the iterative solution. Over-ride to implement custom behaviour."""
         pass
 
-    def _evaluate(self, t: int, *, errors: str = 'raise', catch_first_error: bool = True, iteration: Optional[int] = None, **kwargs: Any) -> None:
+    def _evaluate(self, t: int, *, errors: str = 'raise', catch_first_error: bool = True, iteration: int | None = None, **kwargs: Any) -> None:
         """Evaluate the system of equations for the period at integer position `t` in the model's `span`.
 
         Parameters
@@ -2272,27 +2272,27 @@ class TestBuild(unittest.TestCase):
     def test_conditional_expression(self):
         # Test that the parser can handle certain conditional expressions
         expected = '''class Model(BaseModel):
-    ENDOGENOUS: List[str] = ['Y']
-    EXOGENOUS: List[str] = ['X', 'Z']
+    ENDOGENOUS: list[str] = ['Y']
+    EXOGENOUS: list[str] = ['X', 'Z']
 
-    PARAMETERS: List[str] = []
-    ERRORS: List[str] = []
+    PARAMETERS: list[str] = []
+    ERRORS: list[str] = []
 
-    NAMES: List[str] = ENDOGENOUS + EXOGENOUS + PARAMETERS + ERRORS
-    CHECK: List[str] = ENDOGENOUS
+    NAMES: list[str] = ENDOGENOUS + EXOGENOUS + PARAMETERS + ERRORS
+    CHECK: list[str] = ENDOGENOUS
 
     LAGS: int = 0
     LEADS: int = 0
 
-    def solve_t_before(self, t: int, *, errors: str = 'raise', catch_first_error: bool = True, iteration: Optional[int] = None, **kwargs: Any) -> None:
+    def solve_t_before(self, t: int, *, errors: str = 'raise', catch_first_error: bool = True, iteration: int | None = None, **kwargs: Any) -> None:
         """Pre-solution method: This runs each period, before the iterative solution. Over-ride to implement custom behaviour."""
         pass
 
-    def solve_t_after(self, t: int, *, errors: str = 'raise', catch_first_error: bool = True, iteration: Optional[int] = None, **kwargs: Any) -> None:
+    def solve_t_after(self, t: int, *, errors: str = 'raise', catch_first_error: bool = True, iteration: int | None = None, **kwargs: Any) -> None:
         """Post-solution method: This runs each period, after the iterative solution. Over-ride to implement custom behaviour."""
         pass
 
-    def _evaluate(self, t: int, *, errors: str = 'raise', catch_first_error: bool = True, iteration: Optional[int] = None, **kwargs: Any) -> None:
+    def _evaluate(self, t: int, *, errors: str = 'raise', catch_first_error: bool = True, iteration: int | None = None, **kwargs: Any) -> None:
         """Evaluate the system of equations for the period at integer position `t` in the model's `span`.
 
         Parameters
@@ -2333,27 +2333,27 @@ class TestBuild(unittest.TestCase):
         # Test multiple statements to check that the code doesn't incorrectly
         # raise collisions/duplicates
         expected = '''class Model(BaseModel):
-    ENDOGENOUS: List[str] = []
-    EXOGENOUS: List[str] = []
+    ENDOGENOUS: list[str] = []
+    EXOGENOUS: list[str] = []
 
-    PARAMETERS: List[str] = []
-    ERRORS: List[str] = []
+    PARAMETERS: list[str] = []
+    ERRORS: list[str] = []
 
-    NAMES: List[str] = ENDOGENOUS + EXOGENOUS + PARAMETERS + ERRORS
-    CHECK: List[str] = ENDOGENOUS
+    NAMES: list[str] = ENDOGENOUS + EXOGENOUS + PARAMETERS + ERRORS
+    CHECK: list[str] = ENDOGENOUS
 
     LAGS: int = 0
     LEADS: int = 0
 
-    def solve_t_before(self, t: int, *, errors: str = 'raise', catch_first_error: bool = True, iteration: Optional[int] = None, **kwargs: Any) -> None:
+    def solve_t_before(self, t: int, *, errors: str = 'raise', catch_first_error: bool = True, iteration: int | None = None, **kwargs: Any) -> None:
         """Pre-solution method: This runs each period, before the iterative solution. Over-ride to implement custom behaviour."""
         pass
 
-    def solve_t_after(self, t: int, *, errors: str = 'raise', catch_first_error: bool = True, iteration: Optional[int] = None, **kwargs: Any) -> None:
+    def solve_t_after(self, t: int, *, errors: str = 'raise', catch_first_error: bool = True, iteration: int | None = None, **kwargs: Any) -> None:
         """Post-solution method: This runs each period, after the iterative solution. Over-ride to implement custom behaviour."""
         pass
 
-    def _evaluate(self, t: int, *, errors: str = 'raise', catch_first_error: bool = True, iteration: Optional[int] = None, **kwargs: Any) -> None:
+    def _evaluate(self, t: int, *, errors: str = 'raise', catch_first_error: bool = True, iteration: int | None = None, **kwargs: Any) -> None:
         """Evaluate the system of equations for the period at integer position `t` in the model's `span`.
 
         Parameters
@@ -2400,27 +2400,27 @@ class TestBuild(unittest.TestCase):
         # Check that a verbatim block is correctly inserted into the model
         # template
         expected = '''class Model(BaseModel):
-    ENDOGENOUS: List[str] = []
-    EXOGENOUS: List[str] = []
+    ENDOGENOUS: list[str] = []
+    EXOGENOUS: list[str] = []
 
-    PARAMETERS: List[str] = []
-    ERRORS: List[str] = []
+    PARAMETERS: list[str] = []
+    ERRORS: list[str] = []
 
-    NAMES: List[str] = ENDOGENOUS + EXOGENOUS + PARAMETERS + ERRORS
-    CHECK: List[str] = ENDOGENOUS
+    NAMES: list[str] = ENDOGENOUS + EXOGENOUS + PARAMETERS + ERRORS
+    CHECK: list[str] = ENDOGENOUS
 
     LAGS: int = 0
     LEADS: int = 0
 
-    def solve_t_before(self, t: int, *, errors: str = 'raise', catch_first_error: bool = True, iteration: Optional[int] = None, **kwargs: Any) -> None:
+    def solve_t_before(self, t: int, *, errors: str = 'raise', catch_first_error: bool = True, iteration: int | None = None, **kwargs: Any) -> None:
         """Pre-solution method: This runs each period, before the iterative solution. Over-ride to implement custom behaviour."""
         pass
 
-    def solve_t_after(self, t: int, *, errors: str = 'raise', catch_first_error: bool = True, iteration: Optional[int] = None, **kwargs: Any) -> None:
+    def solve_t_after(self, t: int, *, errors: str = 'raise', catch_first_error: bool = True, iteration: int | None = None, **kwargs: Any) -> None:
         """Post-solution method: This runs each period, after the iterative solution. Over-ride to implement custom behaviour."""
         pass
 
-    def _evaluate(self, t: int, *, errors: str = 'raise', catch_first_error: bool = True, iteration: Optional[int] = None, **kwargs: Any) -> None:
+    def _evaluate(self, t: int, *, errors: str = 'raise', catch_first_error: bool = True, iteration: int | None = None, **kwargs: Any) -> None:
         """Evaluate the system of equations for the period at integer position `t` in the model's `span`.
 
         Parameters
@@ -2466,27 +2466,27 @@ self.T[t] = self.theta[t] * self.Y[t]
     def test_custom_converter(self):
         # Test that a custom function can be passed into the model builder
         expected = '''class Model(BaseModel):
-    ENDOGENOUS: List[str] = ['Y']
-    EXOGENOUS: List[str] = ['X']
+    ENDOGENOUS: list[str] = ['Y']
+    EXOGENOUS: list[str] = ['X']
 
-    PARAMETERS: List[str] = []
-    ERRORS: List[str] = []
+    PARAMETERS: list[str] = []
+    ERRORS: list[str] = []
 
-    NAMES: List[str] = ENDOGENOUS + EXOGENOUS + PARAMETERS + ERRORS
-    CHECK: List[str] = ENDOGENOUS
+    NAMES: list[str] = ENDOGENOUS + EXOGENOUS + PARAMETERS + ERRORS
+    CHECK: list[str] = ENDOGENOUS
 
     LAGS: int = 0
     LEADS: int = 0
 
-    def solve_t_before(self, t: int, *, errors: str = 'raise', catch_first_error: bool = True, iteration: Optional[int] = None, **kwargs: Any) -> None:
+    def solve_t_before(self, t: int, *, errors: str = 'raise', catch_first_error: bool = True, iteration: int | None = None, **kwargs: Any) -> None:
         """Pre-solution method: This runs each period, before the iterative solution. Over-ride to implement custom behaviour."""
         pass
 
-    def solve_t_after(self, t: int, *, errors: str = 'raise', catch_first_error: bool = True, iteration: Optional[int] = None, **kwargs: Any) -> None:
+    def solve_t_after(self, t: int, *, errors: str = 'raise', catch_first_error: bool = True, iteration: int | None = None, **kwargs: Any) -> None:
         """Post-solution method: This runs each period, after the iterative solution. Over-ride to implement custom behaviour."""
         pass
 
-    def _evaluate(self, t: int, *, errors: str = 'raise', catch_first_error: bool = True, iteration: Optional[int] = None, **kwargs: Any) -> None:
+    def _evaluate(self, t: int, *, errors: str = 'raise', catch_first_error: bool = True, iteration: int | None = None, **kwargs: Any) -> None:
         """Evaluate the system of equations for the period at integer position `t` in the model's `span`.
 
         Parameters
