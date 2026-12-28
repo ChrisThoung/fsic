@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 6_open
 ======
@@ -51,10 +50,11 @@ References:
     http://gennaro.zezza.it/software/eviews/glch06.php
 """
 
+from typing import ClassVar
+
 import matplotlib.pyplot as plt
 
 import fsic
-
 
 # -----------------------------------------------------------------------------
 # Define the (common) structure of the individual country models
@@ -105,19 +105,21 @@ class OPEN(fsic.BaseLinker):
 
     # Core variables (not specific to any individual submodel) work the same
     # way as models derived from the `fsic` `BaseModel` class
-    ENDOGENOUS = ['xr']
-    EXOGENOUS = ['xr_bar', 'p_g_bar']
+    ENDOGENOUS: ClassVar[list[str]] = ['xr']
+    EXOGENOUS: ClassVar[list[str]] = ['xr_bar', 'p_g_bar']
 
     NAMES = ENDOGENOUS + EXOGENOUS
     CHECK = ENDOGENOUS
 
     # Not strictly needed but using the `__slots__` attribute like this
     # provides a bit of documentation at runtime
-    __slots__ = {
+    # fmt: off
+    __slots__ = {  # noqa: RUF023
         'xr':      'Exchange rate',
         'xr_bar':  'Fixed exchange rate',
         'p_g_bar': 'Price of gold',
-    }  # fmt: skip
+    }
+    # fmt: on
 
     def solve_t_before(self, t, *args, **kwargs):
         """Evaluate equations that only need to solve once per period, prior to iterative solution."""

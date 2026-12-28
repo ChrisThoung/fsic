@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 Tools to generate a model class (which derives from `fsic.BaseModel`) from a
 Python-like model script that describes the equations.
@@ -106,18 +105,11 @@ import keyword
 import re
 import textwrap
 import warnings
+from collections.abc import Callable, Iterator  # fmt: skip
+from re import Match
 from typing import (
-    Any,         # noqa: F401
-    Callable,
-    Dict,
-    Iterator,
-    List,
-    Match,
     NamedTuple,
-    Optional,
-    Tuple,
-    Union,
-)  # fmt: skip
+)
 
 import numpy as np  # noqa: F401
 
@@ -222,7 +214,7 @@ class Term(NamedTuple):
 
     name: str
     type: Type
-    index_: Optional[Union[int, str]]
+    index_: int | str | None
 
     def __str__(self) -> str:
         """Standardised representation of the term."""
@@ -274,17 +266,17 @@ class Term(NamedTuple):
 class Symbol(NamedTuple):
     """Container for information about a single symbol of an equation or model."""
 
-    name: Optional[str]
+    name: str | None
     type: Type
-    lags: Optional[int]
-    leads: Optional[int]
-    equation: Optional[str]
-    code: Optional[str]
+    lags: int | None
+    leads: int | None
+    equation: str | None
+    code: str | None
 
     def combine(self, other: 'Symbol') -> 'Symbol':
         """Combine the attributes of two symbols."""
 
-        def resolve_strings(old: Optional[str], new: Optional[str]) -> Optional[str]:
+        def resolve_strings(old: str | None, new: str | None) -> str | None:
             resolved = old
 
             if old is not None and new is not None:
@@ -320,7 +312,7 @@ variables and parameters/errors etc.'''
 
             combined_type = max(self.type, other.type)
 
-        def resolve_by_type_pair(this, that, function) -> Optional[Union[int, str]]:
+        def resolve_by_type_pair(this, that, function) -> int | str | None:
             """Resolve the longest lag or lead according to the types of `this` and `that` (using `function()` if both are integers)."""
             types = type(this), type(that)
 
@@ -335,7 +327,7 @@ variables and parameters/errors etc.'''
             elif types == (str, int):
                 outcome = that
             else:
-                raise TypeError(f'Unhandled pair of types: {str(types)}')
+                raise TypeError(f'Unhandled pair of types: {types!s}')
 
             return outcome
 
@@ -448,12 +440,12 @@ def split_equations_iter(model: str) -> Iterator[str]:
         )
 
 
-def split_equations(model: str) -> List[str]:
+def split_equations(model: str) -> list[str]:
     """Return the equations of `model` as a list of strings."""
     return list(split_equations_iter(model))
 
 
-def parse_terms(expression: str) -> List[Term]:
+def parse_terms(expression: str) -> list[Term]:
     """Return the terms of `expression` as a list of Term objects."""
 
     def process_term_match(match: Match[str]) -> Term:
@@ -468,7 +460,7 @@ def parse_terms(expression: str) -> List[Term]:
         type_key = type_key_list[0]
 
         # Add implicit index (0) to non-function terms
-        index: Optional[Union[int, str]] = None
+        index: int | str | None = None
 
         index_ = groupdict['INDEX']
         if type_key not in ('_FUNCTION', '_KEYWORD'):
@@ -507,7 +499,7 @@ def parse_terms(expression: str) -> List[Term]:
     ]
 
 
-def parse_equation_terms(equation: str) -> List[Term]:
+def parse_equation_terms(equation: str) -> list[Term]:
     """Return the terms of `equation` as a list of Term objects."""
 
     def replace_type(term: Term, new_type: Type) -> Term:
@@ -542,7 +534,7 @@ def parse_equation_terms(equation: str) -> List[Term]:
     return lhs_terms + rhs_terms
 
 
-def parse_equation(equation: str) -> List[Symbol]:
+def parse_equation(equation: str) -> list[Symbol]:
     """Return the symbols of `equation` as a list of Symbol objects."""
     # Return an empty list if the string is empty / pure whitespace
     if len(equation.strip()) == 0:
@@ -615,11 +607,11 @@ def parse_equation(equation: str) -> List[Symbol]:
 
     # `symbols` stores the final symbols and is successively updated in the
     # loop below
-    symbols: Dict[str, Symbol] = {}
+    symbols: dict[str, Symbol] = {}
 
     # `functions` keeps track of functions seen, to avoid duplicating entries
     # in `symbols`
-    functions: Dict[str, Symbol] = {}
+    functions: dict[str, Symbol] = {}
 
     for term in terms:
         # Skip verbatim terms: these shouldn't be converted to individual
@@ -659,7 +651,7 @@ def parse_equation(equation: str) -> List[Symbol]:
     return list(symbols.values())
 
 
-def parse_model(model: str, *, check_syntax: bool = True) -> List[Symbol]:
+def parse_model(model: str, *, check_syntax: bool = True) -> list[Symbol]:
     """Return the symbols of `model` as a list of Symbol objects.
 
     Notes
@@ -683,13 +675,13 @@ def parse_model(model: str, *, check_syntax: bool = True) -> List[Symbol]:
     fsic.tools.symbols_to_sympy()
     """
     # Symbols: one list per model equation
-    symbols_by_equation: List[List[Symbol]] = []
+    symbols_by_equation: list[list[Symbol]] = []
 
     # Store any statements that fail the (optional) syntax check as 2-tuples of
     #  - int: location of statement in `model`
     #  - str: the original statement
     #  - str: the (attempted) translation of the statement
-    problem_statements: List[Tuple[int, str, str]] = []
+    problem_statements: list[tuple[int, str, str]] = []
 
     # Parse each statement (equation), optionally checking the syntax
     for i, statement in enumerate(split_equations_iter(model)):
@@ -704,7 +696,7 @@ def parse_model(model: str, *, check_syntax: bool = True) -> List[Symbol]:
 
                     # Check for exceptions when trying to run the current equation
                     try:
-                        exec(e)
+                        exec(e)  # noqa: S102
                     except NameError:  # Ignore name errors (undefined variables)
                         pass
                     except SyntaxError:
@@ -750,8 +742,8 @@ def parse_model(model: str, *, check_syntax: bool = True) -> List[Symbol]:
     # Store combined symbols to a:
     #  - dictionary for regular symbols (to track replacements)
     #  - list for verbatim code
-    symbols: Dict[str, Symbol] = {}
-    verbatim: List[str] = []
+    symbols: dict[str, Symbol] = {}
+    verbatim: list[str] = []
 
     for symbol in itertools.chain(*symbols_by_equation):
         name = symbol.name
@@ -874,13 +866,13 @@ class Model(BaseModel):
 
 
 def build_model_definition(
-    symbols: List[Symbol],
+    symbols: list[Symbol],
     *,
-    lags: Optional[int] = None,
-    leads: Optional[int] = None,
+    lags: int | None = None,
+    leads: int | None = None,
     min_lags: int = 0,
     min_leads: int = 0,
-    converter: Optional[Callable[[Symbol], str]] = None,
+    converter: Callable[[Symbol], str] | None = None,
     with_type_hints: bool = True,
 ) -> str:
     """Return a model class definition string from the contents of `symbols` (with type hints, by default).
@@ -1092,13 +1084,13 @@ if _ > 0:  # Ignore negative values
 
 
 def build_model(
-    symbols: List[Symbol],
+    symbols: list[Symbol],
     *,
-    lags: Optional[int] = None,
-    leads: Optional[int] = None,
+    lags: int | None = None,
+    leads: int | None = None,
     min_lags: int = 0,
     min_leads: int = 0,
-    converter: Optional[Callable[[Symbol], str]] = None,
+    converter: Callable[[Symbol], str] | None = None,
     with_type_hints: bool = True,
 ) -> 'BaseModel':  # noqa: F821
     """Return a model class definition from the contents of `symbols`. **Uses `exec()`.**
@@ -1150,14 +1142,14 @@ def build_model(
     locals_ = locals()
 
     try:
-        exec(model_definition_string, globals(), locals_)
+        exec(model_definition_string, globals(), locals_)  # noqa: S102
     except SyntaxError as e:
-        failed_execs: List[str] = []
+        failed_execs: list[str] = []
 
         symbols_with_equations = list(filter(lambda x: x.equation is not None, symbols))
         for s in symbols_with_equations:
             try:
-                exec(build_model_definition([s]), globals(), locals_)
+                exec(build_model_definition([s]), globals(), locals_)  # noqa: S102
             except SyntaxError:
                 failed_execs.append(str(s))
 

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 Core `BaseModel` class for a single economic model. Economic models are
 implemented as derived classes, inheriting the necessary attributes and methods
@@ -6,34 +5,35 @@ that make up the API.
 """
 
 import warnings
-from typing import Any, Dict, Hashable, List, Optional, Sequence, Union
+from collections.abc import Hashable, Sequence
+from typing import Any, ClassVar, Union
 
 import numpy as np
 
-from .interfaces import ModelInterface, SolverMixin, SolutionStatus
 from ..exceptions import (
     NonConvergenceError,
     SolutionError,
 )
 from ..tools import model_to_dataframe as _model_to_dataframe
+from .interfaces import ModelInterface, SolutionStatus, SolverMixin
 
 
 class BaseModel(SolverMixin, ModelInterface):
     """Base class for individual economic models."""
 
-    ENDOGENOUS: List[str] = []
-    EXOGENOUS: List[str] = []
+    ENDOGENOUS: ClassVar[list[str]] = []
+    EXOGENOUS: ClassVar[list[str]] = []
 
-    PARAMETERS: List[str] = []
-    ERRORS: List[str] = []
+    PARAMETERS: ClassVar[list[str]] = []
+    ERRORS: ClassVar[list[str]] = []
 
-    NAMES: List[str] = ENDOGENOUS + EXOGENOUS + PARAMETERS + ERRORS
-    CHECK: List[str] = ENDOGENOUS
+    NAMES: ClassVar[list[str]] = ENDOGENOUS + EXOGENOUS + PARAMETERS + ERRORS
+    CHECK: ClassVar[list[str]] = ENDOGENOUS
 
     LAGS: int = 0
     LEADS: int = 0
 
-    CODE: Optional[str] = None
+    CODE: str | None = None
 
     def __init__(
         self,
@@ -42,8 +42,8 @@ class BaseModel(SolverMixin, ModelInterface):
         engine: str = 'python',
         strict: bool = False,
         dtype: Any = float,
-        default_value: Union[int, float] = 0.0,
-        **initial_values: Dict[str, Any],
+        default_value: float = 0.0,
+        **initial_values: dict[str, Any],
     ) -> None:
         """Initialise model variables.
 
@@ -87,7 +87,7 @@ class BaseModel(SolverMixin, ModelInterface):
         cls: 'BaseModel',
         data: Union['pandas.DataFrame', 'polars.DataFrame'],  # noqa: F821
         *args: Any,
-        index_col: Optional[Hashable] = None,
+        index_col: Hashable | None = None,
         **kwargs: Any,
     ) -> 'BaseModel':
         """Initialise a model from the contents of a DataFrame(-like) object. Supports both `pandas` and `Polars` DataFrames.
@@ -156,7 +156,7 @@ class BaseModel(SolverMixin, ModelInterface):
         span: Sequence[Hashable],
         *,
         fill_value: Any = None,
-        strict: Optional[bool] = None,
+        strict: bool | None = None,
         **fill_values: Any,
     ) -> 'BaseModel':
         """Return a copy of the current object, adjusted to match `span`. Values in overlapping periods between the old and new objects are preserved (copied over).
@@ -238,7 +238,7 @@ class BaseModel(SolverMixin, ModelInterface):
         *,
         min_iter: int = 0,
         max_iter: int = 100,
-        tol: Union[int, float] = 1e-10,
+        tol: float = 1e-10,
         offset: int = 0,
         failures: str = 'raise',
         errors: str = 'raise',
@@ -492,7 +492,7 @@ class BaseModel(SolverMixin, ModelInterface):
         *,
         errors: str = 'raise',
         catch_first_error: bool = True,
-        iteration: Optional[int] = None,
+        iteration: int | None = None,
         **kwargs: Any,
     ) -> None:
         """Pre-solution method: This runs each period, before the iterative solution. Over-ride to implement custom behaviour."""
@@ -503,7 +503,7 @@ class BaseModel(SolverMixin, ModelInterface):
         *,
         errors: str = 'raise',
         catch_first_error: bool = True,
-        iteration: Optional[int] = None,
+        iteration: int | None = None,
         **kwargs: Any,
     ) -> None:
         """Post-solution method: This runs each period, after the iterative solution. Over-ride to implement custom behaviour."""
@@ -514,7 +514,7 @@ class BaseModel(SolverMixin, ModelInterface):
         *,
         errors: str = 'raise',
         catch_first_error: bool = True,
-        iteration: Optional[int] = None,
+        iteration: int | None = None,
         **kwargs: Any,
     ) -> None:
         """Evaluate the system of equations for the period at integer position `t` in the model's `span`.

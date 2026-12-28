@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 fortran_engine
 ==============
@@ -50,11 +49,9 @@ import importlib
 import statistics
 import subprocess
 import timeit
-from typing import List, Tuple
 import warnings
 
 import fsic
-
 
 # If available, use the old (deprecated) `numpy.distutils` module to compile
 # the Fortran code (pre-Python 3.12)
@@ -96,17 +93,13 @@ with open('sim_fortran.f95', 'w') as f:
 if numpy_distutils_available:
     # Pre-Python 3.12 (numpy.distutils)
     compiler_options = ['f2py', '-c', 'sim_fortran.f95', '-m', 'sim_fortran']
-    output = subprocess.run(
-        compiler_options, stdout=subprocess.PIPE, stderr=subprocess.PIPE
-    )
+    output = subprocess.run(compiler_options, check=False, capture_output=True)
     output.check_returncode()
 
 else:
     try:
         compiler_options = ['f2py', '-c', 'sim_fortran.f95', '-m', 'sim_fortran']
-        output = subprocess.run(
-            compiler_options, stdout=subprocess.PIPE, stderr=subprocess.PIPE
-        )
+        output = subprocess.run(compiler_options, check=False, capture_output=True)
         output.check_returncode()
 
     except subprocess.CalledProcessError:
@@ -120,9 +113,7 @@ else:
             '-m',
             'sim_fortran',
         ]
-        output = subprocess.run(
-            compiler_options, stdout=subprocess.PIPE, stderr=subprocess.PIPE
-        )
+        output = subprocess.run(compiler_options, check=False, capture_output=True)
         output.check_returncode()
 
 # Define a new class that combines:
@@ -187,7 +178,7 @@ if __name__ == '__main__':
 
     performance_test = functools.partial(timeit.repeat, repeat=repeat, number=number)
 
-    def run_and_summarise(times: List[float]) -> Tuple[float]:
+    def run_and_summarise(times: list[float]) -> tuple[float]:
         """Return the mean and standard deviation of the `times`."""
         return statistics.mean(times), statistics.stdev(times)
 

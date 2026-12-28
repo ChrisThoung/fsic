@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 3_sim
 =====
@@ -27,7 +26,6 @@ Reference:
 import matplotlib.pyplot as plt
 
 import fsic
-
 
 # Inline comments give the corresponding equation numbers from Godley and
 # Lavoie (2007) - for reference only; fsic ignores these.

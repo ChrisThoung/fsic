@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 ami
 ===
@@ -25,7 +24,6 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 import fsic
-
 
 script = """
 C = 0.60 * Y[-1] + 0.35 * Y[-2]

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 test_extensions
 ===============
@@ -7,11 +6,11 @@ Test suite for fsic extensions.
 
 import math
 import unittest
+from typing import ClassVar
 
 import numpy as np
 
 import fsic
-
 
 pandas_installed = True
 
@@ -35,7 +34,7 @@ H = H[-1] + YD - C
     SIM = fsic.build_model(symbols)
 
     class SIMAlias(fsic.extensions.AliasMixin, SIM):
-        ALIASES = {
+        ALIASES: ClassVar[dict[str, str]] = {
             'GDP': 'Y',
             'expenditure': 'output',
             'output': 'income',
@@ -45,7 +44,7 @@ H = H[-1] + YD - C
             'income_tax_rate': 'theta',
         }
 
-        PREFERRED_NAMES = ['GDP', 'alpha_1', 'alpha_2']
+        PREFERRED_NAMES: ClassVar[list[str]] = ['GDP', 'alpha_1', 'alpha_2']
 
     def test_alias_mapping(self):
         # Check that alias mappings are resolved to the lowest-level variable
@@ -103,21 +102,19 @@ H = H[-1] + YD - C
         model = self.SIMAlias(range(5))
 
         full_list = set(dir(model))
-        expected_to_be_present = set(
-            [
-                'GDP',
-                'Y',
-                'expenditure',
-                'output',
-                'income',
-                'mpc_income',
-                'alpha_1',
-                'mpc_wealth',
-                'alpha_2',
-                'income_tax_rate',
-                'theta',
-            ]
-        )
+        expected_to_be_present = {
+            'GDP',
+            'Y',
+            'expenditure',
+            'output',
+            'income',
+            'mpc_income',
+            'alpha_1',
+            'mpc_wealth',
+            'alpha_2',
+            'income_tax_rate',
+            'theta',
+        }
 
         # Check that the intersection of the sets leaves the expected variable
         # names
@@ -129,21 +126,19 @@ H = H[-1] + YD - C
         model = self.SIMAlias(range(5))
 
         full_list = set(model._ipython_key_completions_())
-        expected_to_be_present = set(
-            [
-                'GDP',
-                'Y',
-                'expenditure',
-                'output',
-                'income',
-                'mpc_income',
-                'alpha_1',
-                'mpc_wealth',
-                'alpha_2',
-                'income_tax_rate',
-                'theta',
-            ]
-        )
+        expected_to_be_present = {
+            'GDP',
+            'Y',
+            'expenditure',
+            'output',
+            'income',
+            'mpc_income',
+            'alpha_1',
+            'mpc_wealth',
+            'alpha_2',
+            'income_tax_rate',
+            'theta',
+        }
 
         # Check that the intersection of the sets leaves the expected variable
         # names

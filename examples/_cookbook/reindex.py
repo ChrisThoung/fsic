@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 reindex
 =======
@@ -17,7 +16,6 @@ Reference:
 """
 
 import fsic
-
 
 # Define the example model
 script = """

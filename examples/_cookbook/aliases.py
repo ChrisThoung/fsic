@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 aliases
 =======
@@ -17,11 +16,12 @@ Reference:
     Palgrave Macmillan
 """
 
+from typing import ClassVar
+
 import numpy as np
 
-from fsic.extensions import AliasMixin
 import fsic
-
+from fsic.extensions import AliasMixin
 
 # Setup a model class definition as usual
 script = """
@@ -37,7 +37,7 @@ SIM = fsic.build_model(symbols)
 
 # Create a version of the class with aliases
 class SIMAlias(AliasMixin, SIM):
-    ALIASES = {
+    ALIASES: ClassVar[dict[str, str]] = {
         # Add 'GDP' as an alternative name for 'Y'
         'GDP': 'Y',
         # Also add other names for output (and note how aliases can be chained
@@ -55,7 +55,7 @@ class SIMAlias(AliasMixin, SIM):
     # retaining the original 'alpha_1' and 'alpha_2' labels. All others resolve
     # to their aliases in the order Python handles the contents of the
     # `ALIASES` dictionary above (which depends on the Python version).
-    PREFERRED_NAMES = ['GDP', 'alpha_1', 'alpha_2']
+    PREFERRED_NAMES: ClassVar[list[str]] = ['GDP', 'alpha_1', 'alpha_2']
 
 
 if __name__ == '__main__':

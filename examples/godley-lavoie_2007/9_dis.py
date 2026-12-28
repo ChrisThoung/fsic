@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 fsic implementation of Model *DIS*, representing disequilibrium (of a kind) in
 the goods market, from Chapter 9 of Godley and Lavoie (2007). Parameter values
@@ -31,7 +30,6 @@ References:
 import matplotlib.pyplot as plt
 
 import fsic
-
 
 # Variable definitions, taken from Godley and Lavoie (2007) ('Notations Used in
 # the Book')

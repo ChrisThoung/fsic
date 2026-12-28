@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 Intermediate classes to bridge data management in `VectorContainer` with fully
 fledged model classes, as in `BaseModel` and `BaseLinker`.
@@ -7,17 +6,18 @@ fledged model classes, as in `BaseModel` and `BaseLinker`.
 import copy
 import enum
 from collections import Counter
-from typing import Any, Dict, Hashable, Iterable, List, Optional, Sequence, Tuple, Union
+from collections.abc import Hashable, Iterable, Sequence
+from typing import Any, ClassVar
 
 import numpy as np
 
-from .containers import VectorContainer
 from ..exceptions import (
     DimensionError,
     DuplicateNameError,
     InitialisationError,
     SolutionError,
 )
+from .containers import VectorContainer
 
 
 class SolutionStatus(enum.Enum):
@@ -33,7 +33,7 @@ class SolutionStatus(enum.Enum):
 
 
 class ModelInterface(VectorContainer):
-    NAMES: List[str] = []
+    NAMES: ClassVar[list[str]] = []
 
     def __init__(
         self,
@@ -41,8 +41,8 @@ class ModelInterface(VectorContainer):
         *,
         strict: bool = False,
         dtype: Any = float,
-        default_value: Union[int, float] = 0.0,
-        **initial_values: Dict[str, Any],
+        default_value: float = 0.0,
+        **initial_values: dict[str, Any],
     ) -> None:
         """Initialise model variables.
 
@@ -133,7 +133,7 @@ class ModelInterface(VectorContainer):
             )
 
     def add_variable(
-        self, name: str, value: Union[Any, Sequence[Any]], *, dtype: Any = None
+        self, name: str, value: Any | Sequence[Any], *, dtype: Any = None
     ) -> None:
         """Add a new variable to the model at runtime, forcing a `dtype` if needed.
 
@@ -173,9 +173,9 @@ class ModelInterface(VectorContainer):
         self,
         name: str,
         *,
-        possibilities: Optional[Sequence[str]] = None,
-        cutoff: Union[int, float] = 0.1,
-    ) -> List[str]:
+        possibilities: Sequence[str] | None = None,
+        cutoff: float = 0.1,
+    ) -> list[str]:
         """Return the closest match(es) to `name` among `possibilities` (by default, `self.names`).
 
         Parameters
@@ -213,7 +213,7 @@ class ModelInterface(VectorContainer):
         return np.array([self.__getattribute__('_' + name) for name in self.names])
 
     @values.setter
-    def values(self, new_values: Union[np.ndarray, Any]) -> None:
+    def values(self, new_values: np.ndarray | Any) -> None:
         """Replace all values (effectively, element-by-element), preserving the original data types in the container.
 
         Notes
@@ -282,10 +282,10 @@ class SolverMixin:
     def iter_periods(
         self,
         *,
-        start: Optional[Hashable] = None,
-        end: Optional[Hashable] = None,
+        start: Hashable | None = None,
+        end: Hashable | None = None,
         **kwargs: Any,
-    ) -> Iterable[Tuple[int, Hashable]]:
+    ) -> Iterable[tuple[int, Hashable]]:
         """Return pairs of period indexes and labels.
 
         Parameters
@@ -325,17 +325,17 @@ class SolverMixin:
     def solve(
         self,
         *,
-        start: Optional[Hashable] = None,
-        end: Optional[Hashable] = None,
+        start: Hashable | None = None,
+        end: Hashable | None = None,
         min_iter: int = 0,
         max_iter: int = 100,
-        tol: Union[int, float] = 1e-10,
+        tol: float = 1e-10,
         offset: int = 0,
         failures: str = 'raise',
         errors: str = 'raise',
         catch_first_error: bool = True,
         **kwargs: Any,
-    ) -> Tuple[List[Hashable], List[int], List[bool]]:
+    ) -> tuple[list[Hashable], list[int], list[bool]]:
         """Solve the model. Use default periods if none provided.
 
         Parameters
@@ -458,7 +458,7 @@ class SolverMixin:
         *,
         min_iter: int = 0,
         max_iter: int = 100,
-        tol: Union[int, float] = 1e-10,
+        tol: float = 1e-10,
         offset: int = 0,
         failures: str = 'raise',
         errors: str = 'raise',
@@ -553,7 +553,7 @@ class SolverMixin:
         *,
         min_iter: int = 0,
         max_iter: int = 100,
-        tol: Union[int, float] = 1e-10,
+        tol: float = 1e-10,
         offset: int = 0,
         failures: str = 'raise',
         errors: str = 'raise',

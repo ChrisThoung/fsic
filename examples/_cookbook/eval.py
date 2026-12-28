@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 eval
 ====
@@ -24,7 +23,6 @@ import math
 import numpy as np
 
 import fsic
-
 
 # Define the example model
 script = """

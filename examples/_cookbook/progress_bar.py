@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 progress_bar
 ============
@@ -41,9 +40,8 @@ import time
 
 from tqdm import tqdm
 
-from fsic.extensions import ProgressBarMixin
 import fsic
-
+from fsic.extensions import ProgressBarMixin
 
 # Define the example model
 script = """

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 test_tools
 ==========
@@ -8,7 +7,6 @@ Test suite for supporting fsic tools.
 import unittest
 
 import fsic
-
 
 pandas_installed = True
 
@@ -379,7 +377,7 @@ class TestPandasFunctions(unittest.TestCase):
         expected['status'] = '-'
         expected['iterations'] = -1
 
-        for name, submodel in model.submodels.items():
+        for name in model.submodels:
             with self.subTest(submodel=name):
                 pd.testing.assert_frame_equal(results[name], expected)
 
@@ -414,7 +412,7 @@ class TestPandasFunctions(unittest.TestCase):
         expected['status'] = '-'
         expected['iterations'] = -1
 
-        for name, submodel in model.submodels.items():
+        for name in model.submodels:
             with self.subTest(submodel=name):
                 pd.testing.assert_frame_equal(results[name], expected)
 

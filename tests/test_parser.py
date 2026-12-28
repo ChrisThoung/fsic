@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 test_parser
 ===========
@@ -10,7 +9,6 @@ import unittest
 import numpy as np
 
 import fsic
-
 
 pandas_installed = True
 

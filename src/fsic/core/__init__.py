@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 Core `fsic` classes for defining and solving economic models. Economic models
 are implemented as derived classes of those in this subpackage, inheriting the
@@ -13,5 +12,5 @@ Base classes:
 """
 
 from .containers import VectorContainer  # noqa: F401
-from .models import BaseModel  # noqa: F401
 from .linkers import BaseLinker  # noqa: F401
+from .models import BaseModel  # noqa: F401

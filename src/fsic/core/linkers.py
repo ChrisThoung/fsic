@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 Core `BaseLinker` class to store and solve multiple model instances i.e. as a
 multi-region/entity model. Economic models are implemented as derived classes,
@@ -7,41 +6,42 @@ inheriting the necessary attributes and methods that make up the API.
 
 import copy
 import warnings
-from typing import Any, Dict, Hashable, List, Optional, Sequence, Tuple, Union
+from collections.abc import Hashable, Sequence
+from typing import Any, ClassVar
 
 import numpy as np
 
-from .interfaces import ModelInterface, SolverMixin, SolutionStatus
-from .models import BaseModel
 from ..exceptions import (
     InitialisationError,
     NonConvergenceError,
 )
 from ..tools import linker_to_dataframes as _linker_to_dataframes
 from ..tools import model_to_dataframe as _model_to_dataframe
+from .interfaces import ModelInterface, SolutionStatus, SolverMixin
+from .models import BaseModel
 
 
 class BaseLinker(SolverMixin, ModelInterface):
     """Base class to link economic models."""
 
-    ENDOGENOUS: List[str] = []
-    EXOGENOUS: List[str] = []
+    ENDOGENOUS: ClassVar[list[str]] = []
+    EXOGENOUS: ClassVar[list[str]] = []
 
-    PARAMETERS: List[str] = []
-    ERRORS: List[str] = []
+    PARAMETERS: ClassVar[list[str]] = []
+    ERRORS: ClassVar[list[str]] = []
 
-    NAMES: List[str] = ENDOGENOUS + EXOGENOUS + PARAMETERS + ERRORS
-    CHECK: List[str] = ENDOGENOUS
+    NAMES: ClassVar[list[str]] = ENDOGENOUS + EXOGENOUS + PARAMETERS + ERRORS
+    CHECK: ClassVar[list[str]] = ENDOGENOUS
 
     def __init__(
         self,
-        submodels: Optional[Dict[Hashable, BaseModel]] = None,
+        submodels: dict[Hashable, BaseModel] | None = None,
         *,
-        span: Optional[Sequence[Hashable]] = None,
+        span: Sequence[Hashable] | None = None,
         name: Hashable = '_',
         dtype: Any = float,
-        default_value: Union[int, float] = 0.0,
-        **initial_values: Dict[str, Any],
+        default_value: float = 0.0,
+        **initial_values: dict[str, Any],
     ) -> None:
         """Initialise linker with constituent submodels and core model variables.
 
@@ -130,7 +130,7 @@ Spans of submodels differ:
         self.add_attribute('check', self.CHECK)
 
     @property
-    def sizes(self) -> Dict[Hashable, int]:
+    def sizes(self) -> dict[Hashable, int]:
         """Dictionary of the number of elements in the linker and each model's vector arrays."""
         return dict(
             **{self.__dict__['name']: super().size},
@@ -213,7 +213,7 @@ Spans of submodels differ:
         status: bool = True,
         iterations: bool = True,
         include_internal: bool = False,
-    ) -> Dict[Hashable, 'pandas.DataFrame']:  # noqa: F821
+    ) -> dict[Hashable, 'pandas.DataFrame']:  # noqa: F821
         """Return the values and solution information from the linker and its constituent submodels as `pandas` DataFrames. **Requires `pandas`**."""
         return _linker_to_dataframes(
             self,
@@ -225,18 +225,18 @@ Spans of submodels differ:
     def solve(
         self,
         *,
-        start: Optional[Hashable] = None,
-        end: Optional[Hashable] = None,
-        submodels: Optional[Sequence[Hashable]] = None,
+        start: Hashable | None = None,
+        end: Hashable | None = None,
+        submodels: Sequence[Hashable] | None = None,
         min_iter: int = 0,
         max_iter: int = 100,
-        tol: Union[int, float] = 1e-10,
+        tol: float = 1e-10,
         offset: int = 0,
         failures: str = 'raise',
         errors: str = 'raise',
         catch_first_error: bool = True,
         **kwargs: Any,
-    ) -> Tuple[List[Hashable], List[int], List[bool]]:
+    ) -> tuple[list[Hashable], list[int], list[bool]]:
         """Solve the linker and its constituent submodels. Use default periods if none provided.
 
         Parameters
@@ -351,10 +351,10 @@ Spans of submodels differ:
         self,
         t: int,
         *,
-        submodels: Optional[Sequence[Hashable]] = None,
+        submodels: Sequence[Hashable] | None = None,
         min_iter: int = 0,
         max_iter: int = 100,
-        tol: Union[int, float] = 1e-10,
+        tol: float = 1e-10,
         offset: int = 0,
         failures: str = 'raise',
         errors: str = 'raise',
@@ -426,7 +426,7 @@ Spans of submodels differ:
         if submodels is None:
             submodels = list(self.__dict__['submodels'].keys())
 
-        def get_check_values() -> Dict[Hashable, np.ndarray]:
+        def get_check_values() -> dict[Hashable, np.ndarray]:
             """Return NumPy arrays of variable values for the current period, for checking."""
             check_values = {
                 '_': np.array([self.__dict__['_' + name][t] for name in self.check]),
@@ -534,10 +534,10 @@ Spans of submodels differ:
         self,
         t: int,
         *,
-        submodels: Optional[Sequence[Hashable]] = None,
+        submodels: Sequence[Hashable] | None = None,
         errors: str = 'raise',
         catch_first_error: bool = True,
-        iteration: Optional[int] = None,
+        iteration: int | None = None,
         **kwargs: Any,
     ) -> None:
         """Evaluate the system of equations for the period at integer position `t` in the linker's `span`.
@@ -600,10 +600,10 @@ Spans of submodels differ:
         self,
         t: int,
         *,
-        submodels: Optional[Sequence[Hashable]] = None,
+        submodels: Sequence[Hashable] | None = None,
         errors: str = 'raise',
         catch_first_error: bool = True,
-        iteration: Optional[int] = None,
+        iteration: int | None = None,
         **kwargs: Any,
     ) -> None:
         """Pre-solution method: This runs each period, before the iterative solution. Over-ride to implement custom linker behaviour."""
@@ -612,10 +612,10 @@ Spans of submodels differ:
         self,
         t: int,
         *,
-        submodels: Optional[Sequence[Hashable]] = None,
+        submodels: Sequence[Hashable] | None = None,
         errors: str = 'raise',
         catch_first_error: bool = True,
-        iteration: Optional[int] = None,
+        iteration: int | None = None,
         **kwargs: Any,
     ) -> None:
         """Post-solution method: This runs each period, after the iterative solution. Over-ride to implement custom linker behaviour."""
@@ -624,10 +624,10 @@ Spans of submodels differ:
         self,
         t: int,
         *,
-        submodels: Optional[Sequence[Hashable]] = None,
+        submodels: Sequence[Hashable] | None = None,
         errors: str = 'raise',
         catch_first_error: bool = True,
-        iteration: Optional[int] = None,
+        iteration: int | None = None,
         **kwargs: Any,
     ) -> None:
         """Evaluate any linker equations before solving the individual submodels. Over-ride to implement custom linker behaviour."""
@@ -636,10 +636,10 @@ Spans of submodels differ:
         self,
         t: int,
         *,
-        submodels: Optional[Sequence[Hashable]] = None,
+        submodels: Sequence[Hashable] | None = None,
         errors: str = 'raise',
         catch_first_error: bool = True,
-        iteration: Optional[int] = None,
+        iteration: int | None = None,
         **kwargs: Any,
     ) -> None:
         """Evaluate any linker equations after solving the individual submodels. Over-ride to implement custom linker behaviour."""

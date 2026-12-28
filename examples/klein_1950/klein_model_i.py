@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 klein_model_i
 =============
@@ -40,13 +39,11 @@ References:
 """
 
 import matplotlib.pyplot as plt
-from matplotlib.lines import Line2D
-
-from pandas import DataFrame
 import pandas as pd
+from matplotlib.lines import Line2D
+from pandas import DataFrame
 
 import fsic
-
 
 # Variable names and descriptions, adapted from Klein (1950)
 descriptions = {
@@ -137,7 +134,7 @@ if __name__ == '__main__':
             ax.plot(plot_data[estimator].index, plot_data[estimator], **settings)
 
         description = KleinModelI.__slots__[name].split('(')[0].strip()
-        ax.set_title('{}: {}'.format(name, description))
+        ax.set_title(f'{name}: {description}')
 
         # Set axis limits and labels
         ax.set_xlim(1920, 1941)

@@ -1,18 +1,18 @@
-# -*- coding: utf-8 -*-
 """
 Supporting tools for fsic-based economic models. See the individual docstrings
 for dependencies additional to those of `fsic`.
 """
 
 import re
-from typing import Any, Dict, Hashable, List
+from collections.abc import Hashable
+from typing import Any
 
 import numpy as np
 
 from .parser import Symbol, Type, term_re
 
 
-def symbols_to_dataframe(symbols: List[Symbol]) -> 'pandas.DataFrame':  # noqa: F821
+def symbols_to_dataframe(symbols: list[Symbol]) -> 'pandas.DataFrame':  # noqa: F821
     """Convert the list of symbols to a `pandas` DataFrame. **Requires `pandas`**.
 
     See also
@@ -24,7 +24,7 @@ def symbols_to_dataframe(symbols: List[Symbol]) -> 'pandas.DataFrame':  # noqa: 
     return DataFrame([s._asdict() for s in symbols])
 
 
-def dataframe_to_symbols(table: 'pandas.DataFrame') -> List[Symbol]:  # noqa: F821
+def dataframe_to_symbols(table: 'pandas.DataFrame') -> list[Symbol]:  # noqa: F821
     """Convert a `pandas` DataFrame to a list of symbols, reversing the operation of `symbols_to_dataframe()`. **Requires `pandas`**.
 
     See also
@@ -32,7 +32,7 @@ def dataframe_to_symbols(table: 'pandas.DataFrame') -> List[Symbol]:  # noqa: F8
     fsic.tools.symbols_to_dataframe()
     """
 
-    def convert_row_to_symbol(entry: Dict[str, Any]) -> Symbol:
+    def convert_row_to_symbol(entry: dict[str, Any]) -> Symbol:
         entry['type'] = Type(entry['type'])  # Convert to `enum`erated variable type
         entry['lags']  = None if np.isnan(x := entry['lags'])  else int(x)  # fmt: skip
         entry['leads'] = None if np.isnan(x := entry['leads']) else int(x)
@@ -44,7 +44,7 @@ def dataframe_to_symbols(table: 'pandas.DataFrame') -> List[Symbol]:  # noqa: F8
     return [convert_row_to_symbol(dict(row)) for _, row in table.iterrows()]
 
 
-def symbols_to_graph(symbols: List[Symbol]) -> 'networkx.DiGraph':  # noqa: F821
+def symbols_to_graph(symbols: list[Symbol]) -> 'networkx.DiGraph':  # noqa: F821
     """Convert the list of symbols to a NetworkX DiGraph. **Requires `networkx`."""
     import networkx as nx
 
@@ -68,8 +68,8 @@ def symbols_to_graph(symbols: List[Symbol]) -> 'networkx.DiGraph':  # noqa: F821
 
 
 def symbols_to_sympy(
-    symbols: List[Symbol],
-) -> Dict['sympy.Symbol', 'sympy.Eq']:  # noqa: F821
+    symbols: list[Symbol],
+) -> dict['sympy.Symbol', 'sympy.Eq']:  # noqa: F821
     """Convert the system of equations into a dictionary of `SymPy` objects. **Requires `SymPy`**."""
     import sympy
     from sympy.core.numbers import ImaginaryUnit
@@ -159,9 +159,9 @@ def linker_to_dataframes(
     linker: 'BaseLinker',  # noqa: F821
     *,
     status: bool = True,
-    iterations: bool = True,  # noqa: F821
+    iterations: bool = True,
     include_internal: bool = False,
-) -> Dict[Hashable, 'pandas.DataFrame']:  # noqa: F821
+) -> dict[Hashable, 'pandas.DataFrame']:  # noqa: F821
     """Return the values and solution information from the linker and its constituent submodels as `pandas` DataFrames (also available as `fsic.BaseLinker.to_dataframes()` / `fsic.core.BaseLinker.to_dataframes()`). **Requires `pandas`**.
 
     See also

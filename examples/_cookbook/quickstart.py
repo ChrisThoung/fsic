@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 quickstart
 ==========
@@ -15,7 +14,6 @@ Reference:
 """
 
 import fsic
-
 
 script = """
 # Keynesian/Kaleckian quantity adjustment equalises demand and supply

@@ -1,11 +1,11 @@
-# -*- coding: utf-8 -*-
 """
 Mixins compatible with both model and linker classes.
 """
 
 import copy
 import itertools
-from typing import Any, Dict, Hashable, Iterable, List, Sequence, Tuple, Union
+from collections.abc import Hashable, Iterable, Sequence
+from typing import Any, ClassVar
 
 
 class AliasMixin:
@@ -180,10 +180,10 @@ class AliasMixin:
     """
 
     # Key-value pairs mapping aliases to variable names
-    ALIASES: Dict[str, str] = {}
+    ALIASES: ClassVar[dict[str, str]] = {}
 
     # List of preferred names for tabling
-    PREFERRED_NAMES: Sequence[str] = []
+    PREFERRED_NAMES: ClassVar[Sequence[str]] = []
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         # Make an instance-level copy of `ALIASES` and shorten any chained
@@ -253,10 +253,10 @@ class AliasMixin:
     def __getattr__(self, name: str) -> Any:
         return super().__getattr__(self._resolve_alias(name))
 
-    def __setattr__(self, name: str, value: Union[Any, Sequence[Any]]) -> None:
+    def __setattr__(self, name: str, value: Any | Sequence[Any]) -> None:
         super().__setattr__(self._resolve_alias(name), value)
 
-    def __getitem__(self, key: Union[str, Tuple[str, Union[Hashable, slice]]]) -> Any:
+    def __getitem__(self, key: str | tuple[str, Hashable | slice]) -> Any:
         if isinstance(key, tuple):
             name, *index = key
             key = tuple([self._resolve_alias(name)] + list(index))
@@ -267,8 +267,8 @@ class AliasMixin:
 
     def __setitem__(
         self,
-        key: Union[str, Tuple[str, Union[Hashable, slice]]],
-        value: Union[Any, Sequence[Any]],
+        key: str | tuple[str, Hashable | slice],
+        value: Any | Sequence[Any],
     ) -> None:
         if isinstance(key, tuple):
             name, *index = key
@@ -278,10 +278,10 @@ class AliasMixin:
 
         return super().__setitem__(key, value)
 
-    def __dir__(self) -> List[str]:
+    def __dir__(self) -> list[str]:
         return sorted(super().__dir__() + list(self.aliases.keys()))
 
-    def _ipython_key_completions_(self) -> List[str]:
+    def _ipython_key_completions_(self) -> list[str]:
         return super()._ipython_key_completions_() + list(self.aliases.keys())
 
     def to_dataframe(
@@ -333,7 +333,7 @@ class AliasMixin:
                 continue
             elif len(intersection) == 1:
                 # One preferred name: Store
-                replacements[target] = list(intersection)[0]
+                replacements[target] = next(iter(intersection))
             else:
                 # Multiple instances: Error
                 names = ', '.join(f"'{x}'" for x in sorted(intersection))
@@ -371,7 +371,7 @@ class ProgressBarMixin:
 
     def iter_periods(
         self, *args: Any, progress_bar: bool = False, **kwargs: Any
-    ) -> Iterable[Tuple[int, Hashable]]:
+    ) -> Iterable[tuple[int, Hashable]]:
         """Modified `iter_periods()` method: Display a `tqdm` progress bar if `progress_bar=True`. **Requires `tqdm`**"""
         # Get the original `PeriodIter` object
         period_iter = super().iter_periods(*args, **kwargs)

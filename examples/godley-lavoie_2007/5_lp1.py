@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 5_lp1
 =====
@@ -54,7 +53,6 @@ References:
 import matplotlib.pyplot as plt
 
 import fsic
-
 
 # Inline comments give the corresponding equation numbers from Godley and
 # Lavoie (2007) - for reference only; fsic ignores comments, just as Python

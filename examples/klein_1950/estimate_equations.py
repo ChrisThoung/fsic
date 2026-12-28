@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 estimate_equations
 ==================
@@ -40,24 +39,24 @@ References:
     https://cowles.yale.edu/cfm-11
 """
 
-from numbers import Number
-from typing import Any, Dict, Mapping
 import warnings
+from collections.abc import Mapping
+from numbers import Number
+from typing import Any
 
-from linearmodels import IV2SLS, IVLIML, IV3SLS
-
-from pandas import DataFrame
 import pandas as pd
+from linearmodels import IV2SLS, IV3SLS, IVLIML
+from pandas import DataFrame
 
 from fsic.functions import lag  # noqa: F401
 
 
-def prepend_keys(parameters: Mapping[str, Any], prefix: str) -> Dict[str, Number]:
+def prepend_keys(parameters: Mapping[str, Any], prefix: str) -> dict[str, Number]:
     """Prepend `prefix` to the keys in `parameters`."""
-    return {'{}{}'.format(prefix, k): v for k, v in parameters.items()}
+    return {f'{prefix}{k}': v for k, v in parameters.items()}
 
 
-def pack_parameters(*args: Mapping[str, Any]) -> Dict[str, Any]:
+def pack_parameters(*args: Mapping[str, Any]) -> dict[str, Any]:
     """Consolidate the arguments (sets of parameters) into a single dictionary of parameters."""
     # Mapping of names:
     #  - from econometric estimation in this script (keys)

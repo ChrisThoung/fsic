@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 Tools to speed up fsic-based economic models by generating F2PY-compatible
 Fortran code.
@@ -10,8 +9,9 @@ Fortran code.
 import itertools
 import re
 import textwrap
+from collections.abc import Hashable, Sequence
 from types import ModuleType
-from typing import Any, Dict, Hashable, List, Optional, Sequence, Tuple, Union
+from typing import Any, ClassVar
 
 import numpy as np
 
@@ -32,15 +32,15 @@ from .parser import Symbol, Type
 class FortranEngine:
     """Subclass for derivatives of fsic `BaseModel` to speed up model solution by calling compiled Fortran code."""
 
-    ENGINE: Optional[ModuleType] = None
+    ENGINE: ModuleType | None = None
 
     # fmt: off
-    _FAILURE_OPTIONS: Dict[str, int] = {
+    _FAILURE_OPTIONS: ClassVar[dict[str, int]] = {
         'raise':   0,
         'ignore':  2,
     }
 
-    _ERROR_OPTIONS: Dict[str, int] = {
+    _ERROR_OPTIONS: ClassVar[dict[str, int]] = {
         'raise':   0,
         'skip':    1,
         'ignore':  2,
@@ -55,8 +55,8 @@ class FortranEngine:
         engine: str = 'fortran',
         strict: bool = False,
         dtype: Any = float,
-        default_value: Union[int, float] = 0.0,
-        **initial_values: Dict[str, Any],
+        default_value: float = 0.0,
+        **initial_values: dict[str, Any],
     ) -> None:
         """Initialise model variables.
 
@@ -101,16 +101,16 @@ class FortranEngine:
     def solve(
         self,
         *,
-        start: Optional[Hashable] = None,
-        end: Optional[Hashable] = None,
+        start: Hashable | None = None,
+        end: Hashable | None = None,
         min_iter: int = 0,
         max_iter: int = 100,
-        tol: Union[int, float] = 1e-10,
+        tol: float = 1e-10,
         offset: int = 0,
         failures: str = 'raise',
         errors: str = 'raise',
         **kwargs: Any,
-    ) -> Tuple[List[Hashable], List[int], List[bool]]:
+    ) -> tuple[list[Hashable], list[int], list[bool]]:
         """Solve the model. Use default periods if none provided.
 
         This method is part of the `FortranEngine` class and wraps a Fortran
@@ -313,7 +313,7 @@ class FortranEngine:
         *,
         min_iter: int = 0,
         max_iter: int = 100,
-        tol: Union[int, float] = 1e-10,
+        tol: float = 1e-10,
         offset: int = 0,
         failures: str = 'raise',
         errors: str = 'raise',
@@ -474,7 +474,7 @@ class FortranEngine:
         t: int,
         *,
         errors: str = 'raise',
-        iteration: Optional[int] = None,
+        iteration: int | None = None,
         **kwargs: Any,
     ) -> None:
         """Evaluate the system of equations for the period at integer position `t` in the model's `span`.
@@ -892,10 +892,10 @@ end subroutine solve
 
 
 def build_fortran_definition(
-    symbols: List[Symbol],
+    symbols: list[Symbol],
     *,
-    lags: Optional[int] = None,
-    leads: Optional[int] = None,
+    lags: int | None = None,
+    leads: int | None = None,
     min_lags: int = 0,
     min_leads: int = 0,
     wrap_width: int = 100,

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 new_keynesian_3_equation_model
 ==============================
@@ -21,13 +20,12 @@ References:
     https://macrosimulation.org/a_new_keynesian_3_equation_model
 """
 
-from typing import List, NamedTuple
+from typing import NamedTuple
 
 import matplotlib.pyplot as plt
 import networkx as nx
 
 import fsic
-
 
 SCRIPT = """
 # 1. IS curve
@@ -127,9 +125,9 @@ if __name__ == '__main__':
 
     # Settings to display the variables (nodes) of the model (graph)
     class NodeSetting(NamedTuple):
-        position: List[float]
-        label: List[str]
-        colour: List[str]
+        position: list[float]
+        label: list[str]
+        colour: list[str]
 
     node_settings = {
         'y[t]':    NodeSetting([2.00, 3.00], r'$y_t$',       '#FF992E'),

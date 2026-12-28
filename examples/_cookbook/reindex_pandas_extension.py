@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 reindex_pandas_extension
 ========================
@@ -19,7 +18,6 @@ Reference:
 import pandas as pd
 
 import fsic
-
 
 # Define the example model
 SCRIPT = """

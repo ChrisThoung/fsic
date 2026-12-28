@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 define_simple
 =============
@@ -38,7 +37,7 @@ Reference:
     https://github.com/DEFINE-model/SIMPLE
 """
 
-from typing import Any, Dict, List, Optional
+from typing import Any, ClassVar
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -57,7 +56,7 @@ class DEFINE_Simple(BaseModel):
     https://github.com/DEFINE-model/SIMPLE
     """
 
-    ENDOGENOUS: List[str] = [
+    ENDOGENOUS: ClassVar[list[str]] = [
         'Y_D', 'CO', 'D',
         'Y',
         'TP', 'DP', 'RP', 'BP',
@@ -69,9 +68,9 @@ class DEFINE_Simple(BaseModel):
         'D_red',
     ]  # fmt: skip
 
-    EXOGENOUS: List[str] = ['CI_max', 'CI_min', 'v',]  # fmt: skip
+    EXOGENOUS: ClassVar[list[str]] = ['CI_max', 'CI_min', 'v',]  # fmt: skip
 
-    PARAMETERS: List[str] = [
+    PARAMETERS: ClassVar[list[str]] = [
         'alpha_0', 'alpha_1',
         'beta_0', 'beta_1',
         'c_1', 'c_2',
@@ -80,15 +79,16 @@ class DEFINE_Simple(BaseModel):
         's_F', 's_W',
     ]  # fmt: skip
 
-    ERRORS: List[str] = []
+    ERRORS: ClassVar[list[str]] = []
 
-    NAMES: List[str] = ENDOGENOUS + EXOGENOUS + PARAMETERS + ERRORS
-    CHECK: List[str] = ENDOGENOUS
+    NAMES: ClassVar[list[str]] = ENDOGENOUS + EXOGENOUS + PARAMETERS + ERRORS
+    CHECK: ClassVar[list[str]] = ENDOGENOUS
 
     LAGS: int = 1
     LEADS: int = 0
 
-    __slots__: Dict[str, str] = {
+    # fmt: off
+    __slots__: ClassVar[dict[str, str]] = {  # noqa: RUF023
         'BP': 'Profits of banks ($tn) [19]',
         'CI': 'Carbon intensity (GtCO2 / $tn) [22]',
         'CI_max': 'Maximum potential value of carbon intensity (GtCO2 / $tn)',
@@ -141,7 +141,8 @@ class DEFINE_Simple(BaseModel):
 
         'u': 'Capacity utilisation [24]',
         'v': 'Capital productivity',
-    }  # fmt: skip
+    }
+    # fmt: on
 
     def _evaluate(
         self,
@@ -149,8 +150,8 @@ class DEFINE_Simple(BaseModel):
         *,
         errors: str = 'raise',
         catch_first_error: bool = True,
-        iteration: Optional[int] = None,
-        **kwargs: Dict[str, Any],
+        iteration: int | None = None,
+        **kwargs: dict[str, Any],
     ) -> None:
         """Evaluate the system of equations for the period at integer position `t` in the model's `span`.
 

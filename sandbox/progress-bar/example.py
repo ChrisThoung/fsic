@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 example
 =======
@@ -22,15 +21,12 @@ Reference:
 
 import time
 
-from pandas.testing import assert_frame_equal
 import pandas as pd
-
+from pandas.testing import assert_frame_equal
+from progress_bar import ProgressBarMixin
 from tqdm import tqdm
 
 import fsic
-
-from progress_bar import ProgressBarMixin
-
 
 # Set up an example model
 SCRIPT = """

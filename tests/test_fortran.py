@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 test_fortran
 ============
@@ -74,12 +73,13 @@ class FortranTestWrapper:
 
         # Write out a file of Fortran code
         fortran_definition = fsic.fortran.build_fortran_definition(symbols)
-        with open('{}.f95'.format(test_module_name), 'w') as f:
+        with open(f'{test_module_name}.f95', 'w') as f:
             f.write(fortran_definition)
 
         # Compile the code
         output = subprocess.run(
-            ['f2py', '-c', '{}.f95'.format(test_module_name), '-m', test_module_name],
+            ['f2py', '-c', f'{test_module_name}.f95', '-m', test_module_name],
+            check=False,
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
         )
@@ -97,7 +97,7 @@ class FortranTestWrapper:
         class FortranClass(fsic.fortran.FortranEngine, PythonClass):
             if imported_as_package:
                 ENGINE = importlib.import_module(
-                    '.{}'.format(test_module_name),
+                    f'.{test_module_name}',
                     os.path.split(os.path.split(__file__)[0])[1],
                 )
             else:

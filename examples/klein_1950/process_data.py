@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 process_data
 ============
@@ -11,7 +10,6 @@ http://people.stern.nyu.edu/wgreene/Text/econometricanalysis.htm
 """
 
 import pandas as pd
-
 
 if __name__ == '__main__':
     data = pd.read_csv('TableF10-3.csv', index_col=0)

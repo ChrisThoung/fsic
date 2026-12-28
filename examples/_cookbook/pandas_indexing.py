@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 pandas_indexing
 ===============
@@ -19,7 +18,6 @@ Reference:
 import pandas as pd
 
 import fsic
-
 
 # Define the example model
 script = """

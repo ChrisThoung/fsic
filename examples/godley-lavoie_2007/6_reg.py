@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 6_reg
 =====
@@ -53,11 +52,9 @@ References:
 """
 
 import matplotlib.pyplot as plt
-
 from pandas import DataFrame
 
 import fsic
-
 
 # Inline comments give the corresponding equation numbers from Godley and
 # Lavoie (2007) - for reference only; fsic ignores comments, just as Python

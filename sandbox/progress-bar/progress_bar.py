@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 progress_bar
 ============
@@ -64,10 +63,10 @@ Unresolved issues:
 """
 
 import copy
-from typing import Any, Hashable, Iterable, Optional, Tuple, Union
+from collections.abc import Hashable, Iterable
+from typing import Any, Union
 
 from fsic.core.interfaces import PeriodIter
-
 
 try:
     from tqdm import tqdm as _tqdm
@@ -96,9 +95,9 @@ class _TqdmFsicBase(_tqdm):
 
     def __init__(
         self,
-        period_iter: Union[PeriodIter, Iterable[Tuple[int, Hashable]]],
+        period_iter: PeriodIter | Iterable[tuple[int, Hashable]],
         *args: Any,
-        bar_format: Optional[str] = None,
+        bar_format: str | None = None,
         **kwargs: Any,
     ):
         # The line below converts a `PeriodIter`-like of (index, period) pairs
@@ -134,7 +133,7 @@ class TqdmFsicStandard(_TqdmFsicBase):
     def __init__(
         self,
         *args: Any,
-        bar_format: Optional[str] = '{period}:{percentage:3.0f}%|{bar}{r_bar}',
+        bar_format: str | None = '{period}:{percentage:3.0f}%|{bar}{r_bar}',
         **kwargs: Any,
     ):
         super().__init__(*args, bar_format=bar_format, **kwargs)
@@ -241,7 +240,7 @@ class ProgressBarMixin:
         *args,
         progress_bar: Union[bool, str, 'tqdm'] = False,  # noqa: F821
         **kwargs,
-    ) -> Iterable[Tuple[int, Hashable]]:
+    ) -> Iterable[tuple[int, Hashable]]:
         """Modified `iter_periods()` method: Display a progress bar if `progress_bar` is not `False` (see class definition notes and below).
 
         **Requires `tqdm`** if the progress bar is turned enabled. With the

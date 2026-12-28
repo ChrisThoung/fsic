@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 kaldorian_endogenous_business_cycle_model
 =========================================
@@ -13,13 +12,12 @@ References:
 """
 
 import string
-from typing import List, NamedTuple
+from typing import NamedTuple
 
 import matplotlib.pyplot as plt
 import networkx as nx
 
 import fsic
-
 
 SCRIPT = """
 # Output
@@ -114,9 +112,9 @@ if __name__ == '__main__':
 
     # Settings to display the variables (nodes) of the model (graph)
     class NodeSetting(NamedTuple):
-        position: List[float]
-        label: List[str]
-        colour: List[str]
+        position: list[float]
+        label: list[str]
+        colour: list[str]
 
     node_settings = {
         'Y[t]':    NodeSetting([3.00, 3.00], r'$Y_t$',       '#FF992E'),

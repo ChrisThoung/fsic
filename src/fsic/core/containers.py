@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 Core `VectorContainer` class to handle collections of one-dimensional data.
 """
@@ -6,8 +5,9 @@ Core `VectorContainer` class to handle collections of one-dimensional data.
 import copy
 import difflib
 import re
-from typing import Any, Callable, Dict, Hashable, List, Optional, Sequence, Tuple, Union
 import warnings
+from collections.abc import Callable, Hashable, Sequence
+from typing import Any, ClassVar
 
 import numpy as np
 
@@ -102,7 +102,7 @@ class VectorContainer:
         msg = 'Multiple matches not supported'
         raise NotImplementedError(msg)
 
-    _VALID_INDEX_METHODS: List[Union[str, Callable]] = [
+    _VALID_INDEX_METHODS: ClassVar[list[str | Callable]] = [
         'get_loc',
         'index',
         _locate_period_in_span_fallback,
@@ -144,7 +144,7 @@ class VectorContainer:
         self.__dict__['_attributes'].append(name)
 
     def add_variable(
-        self, name: str, value: Union[Any, Sequence[Any]], *, dtype: Any = None
+        self, name: str, value: Any | Sequence[Any], *, dtype: Any = None
     ) -> None:
         """Initialise a new variable in the container, forcing a `dtype` if needed.
 
@@ -201,9 +201,9 @@ class VectorContainer:
         self,
         name: str,
         *,
-        possibilities: Optional[Sequence[str]] = None,
-        cutoff: Union[int, float] = 0.1,
-    ) -> List[str]:
+        possibilities: Sequence[str] | None = None,
+        cutoff: float = 0.1,
+    ) -> list[str]:
         """Return the closest match(es) to `name` among `possibilities` (by default, `self.index`).
 
         Parameters
@@ -253,7 +253,7 @@ class VectorContainer:
 
         return super().__getattribute__(name)
 
-    def __setattr__(self, name: str, value: Union[Any, Sequence[Any]]) -> None:
+    def __setattr__(self, name: str, value: Any | Sequence[Any]) -> None:
         # Error on attempt to add an attribute if `strict=True`
         if (
             name != 'strict'
@@ -352,7 +352,7 @@ class VectorContainer:
         )
         raise AttributeError(msg)
 
-    def _resolve_period_slice(self, index: slice) -> Tuple[int]:
+    def _resolve_period_slice(self, index: slice) -> tuple[int]:
         """Convert a slice into a 3-tuple of indexing information to use with `self.span`."""
         start, stop, step = index.start, index.stop, index.step
 
@@ -384,7 +384,7 @@ class VectorContainer:
 
         return start_location, stop_location, step
 
-    def __getitem__(self, key: Union[str, Tuple[str, Union[Hashable, slice]]]) -> Any:
+    def __getitem__(self, key: str | tuple[str, Hashable | slice]) -> Any:
         # `key` is a string (variable name): return the corresponding array
         if isinstance(key, str):
             if key not in self.__dict__['index']:
@@ -404,7 +404,7 @@ class VectorContainer:
 
             # Unpack the key
             name: str
-            index: Union[Hashable, slice]
+            index: Hashable | slice
             name, index = key
 
             # Get the full array
@@ -426,8 +426,8 @@ class VectorContainer:
 
     def __setitem__(
         self,
-        key: Union[str, Tuple[str, Union[Hashable, slice]]],
-        value: Union[Any, Sequence[Any]],
+        key: str | tuple[str, Hashable | slice],
+        value: Any | Sequence[Any],
     ) -> None:
         # `key` is a string (variable name): update the corresponding array in
         # its entirety
@@ -448,7 +448,7 @@ class VectorContainer:
 
             # Unpack the key
             name: str
-            index: Union[Hashable, slice]
+            index: Hashable | slice
             name, index = key
 
             # Modify the relevant subset
@@ -510,14 +510,14 @@ class VectorContainer:
     def __deepcopy__(self, *args: Any, **kwargs: Any) -> 'VectorContainer':
         return self.copy()
 
-    def __dir__(self) -> List[str]:
+    def __dir__(self) -> list[str]:
         # Return the names of the object's contents alongside the variable
         # names (in `index`) and attributes (in `_attributes`)
         return sorted(
             dir(type(self)) + self.__dict__['index'] + self.__dict__['_attributes']
         )
 
-    def _ipython_key_completions_(self) -> List[str]:
+    def _ipython_key_completions_(self) -> list[str]:
         return self.__dict__['index']
 
     @property
@@ -537,7 +537,7 @@ class VectorContainer:
         )
 
     @values.setter
-    def values(self, new_values: Union[np.ndarray, Any]) -> None:
+    def values(self, new_values: np.ndarray | Any) -> None:
         """Replace all values (effectively, element-by-element), preserving the original data types in the container.
 
         Notes
@@ -662,7 +662,7 @@ class VectorContainer:
         span: Sequence[Hashable],
         *,
         fill_value: Any = None,
-        strict: Optional[bool] = None,
+        strict: bool | None = None,
         **fill_values: Any,
     ) -> 'VectorContainer':
         """Return a copy of the current object, adjusted to match `span`. Values in overlapping periods between the old and new objects are preserved (copied over).
@@ -764,11 +764,11 @@ class VectorContainer:
         self,
         expression: str,
         *,
-        globals: Optional[Dict[str, Any]] = None,
-        locals: Optional[Dict[str, Any]] = None,
-        builtins: Optional[Dict[str, Any]] = None,
+        globals: dict[str, Any] | None = None,
+        locals: dict[str, Any] | None = None,
+        builtins: dict[str, Any] | None = None,
         warnings_: str = 'always',
-    ) -> Union[float, np.ndarray]:
+    ) -> float | np.ndarray:
         """Evaluate `expression` as it applies to the current object. **Uses `eval()`**.
 
         **Subject to change** (see Notes).

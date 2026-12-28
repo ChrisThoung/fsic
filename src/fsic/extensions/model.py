@@ -1,9 +1,9 @@
-# -*- coding: utf-8 -*-
 """
 Mixins to extend the functionality of the core model class.
 """
 
-from typing import Any, Hashable, List, Optional, Sequence, Union
+from collections.abc import Hashable, Sequence
+from typing import Any
 
 import numpy as np
 
@@ -19,19 +19,19 @@ class PandasIndexFeaturesMixin:
         span: Sequence[Hashable],
         *,
         # These arguments replicate those in `Series.reindex()`
-        method: Optional[str] = None,
-        copy: Optional[bool] = True,
+        method: str | None = None,
+        copy: bool | None = True,
         fill_value: Any = None,  # Matches (presumed) parent class method in `VectorContainer`
-        limit: Optional[int] = None,
-        tolerance: Optional[Any] = None,
+        limit: int | None = None,
+        tolerance: Any | None = None,
         # These arguments absorb variable names by `Series.reindex()` fill method
-        backfill_: Optional[Union[Hashable, Sequence[Hashable]]] = None,
-        bfill_:    Optional[Union[Hashable, Sequence[Hashable]]] = None,
-        pad_:      Optional[Union[Hashable, Sequence[Hashable]]] = None,
-        ffill_:    Optional[Union[Hashable, Sequence[Hashable]]] = None,
-        nearest_:  Optional[Union[Hashable, Sequence[Hashable]]] = None,
+        backfill_: Hashable | Sequence[Hashable] | None = None,
+        bfill_:    Hashable | Sequence[Hashable] | None = None,
+        pad_:      Hashable | Sequence[Hashable] | None = None,
+        ffill_:    Hashable | Sequence[Hashable] | None = None,
+        nearest_:  Hashable | Sequence[Hashable] | None = None,
         # If `True`, check for undefined variables
-        strict: Optional[bool] = None,
+        strict: bool | None = None,
         # Variable-by-variable fill values (treatment matches presumed parent
         # class method in `VectorContainer`)
         **fill_values: Any,
@@ -76,7 +76,7 @@ class PandasIndexFeaturesMixin:
                     f"with `strict=True`: {', '.join(sorted(undefined_variables))}"
                 )
 
-        def as_list(argument: Any) -> List[Any]:
+        def as_list(argument: Any) -> list[Any]:
             if argument is None:
                 return []
 
@@ -156,7 +156,7 @@ class Trace:
         self.names: Sequence[str] = names
 
         # Initialise other attributes as empty variables
-        self.index: List[Any] = []
+        self.index: list[Any] = []
         self.values: np.ndarray = np.array([])
 
     def is_empty(self) -> bool:
@@ -174,13 +174,12 @@ class Trace:
 
         # If two dimensions, check for a vector-like shape i.e. that one of the
         # dimension lengths is 1
-        if values.ndim == 2:
-            if values.shape[0] != 1 and values.shape[1] != 1:
-                raise DimensionError(
-                    f'`values` can only have two dimensions '
-                    f'if one of the dimensions is of length 1 but '
-                    f'argument passed has shape {values.shape}'
-                )
+        if values.ndim == 2 and values.shape[0] != 1 and values.shape[1] != 1:
+            raise DimensionError(
+                f'`values` can only have two dimensions '
+                f'if one of the dimensions is of length 1 but '
+                f'argument passed has shape {values.shape}'
+            )
 
         # Store the arguments
         self.index.append(label)
@@ -405,7 +404,7 @@ class TracerMixin:
 
     # Default variables to store to `Trace` objects; if `None`, store all
     # variables
-    TRACE_VARIABLES: Optional[Sequence[str]] = None
+    TRACE_VARIABLES: Sequence[str] | None = None
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         # Instantiate object using parent class method
@@ -429,7 +428,7 @@ class TracerMixin:
         period: Hashable,
         label: Any,
         *args: Any,
-        trace: Optional[Union[bool, str, Sequence[str]]] = None,
+        trace: bool | str | Sequence[str] | None = None,
         reset: bool = False,
         **kwargs: Any,
     ):
@@ -470,7 +469,7 @@ class TracerMixin:
         t: int,
         label: Any,
         *args: Any,
-        trace: Optional[Union[bool, str, Sequence[str]]] = None,
+        trace: bool | str | Sequence[str] | None = None,
         reset: bool = False,
         **kwargs: Any,
     ):
@@ -526,7 +525,7 @@ class TracerMixin:
         self,
         t: int,
         *args: Any,
-        trace: Optional[Union[bool, str, Sequence[str]]] = None,
+        trace: bool | str | Sequence[str] | None = None,
         reset: bool = False,
         **kwargs: Any,
     ) -> bool:
@@ -546,9 +545,9 @@ class TracerMixin:
         self,
         t: int,
         *args: Any,
-        trace: Optional[Union[bool, str, Sequence[str]]] = None,
+        trace: bool | str | Sequence[str] | None = None,
         reset: bool = False,
-        iteration: Optional[int] = None,
+        iteration: int | None = None,
         **kwargs: Any,
     ) -> None:
         """Pre-solution method: This runs each period, before the iterative solution.
@@ -574,9 +573,9 @@ class TracerMixin:
         self,
         t: int,
         *args: Any,
-        trace: Optional[Union[bool, str, Sequence[str]]] = None,
+        trace: bool | str | Sequence[str] | None = None,
         reset: bool = False,
-        iteration: Optional[int] = None,
+        iteration: int | None = None,
         **kwargs: Any,
     ) -> None:
         """Post-solution method: This runs each period, before the iterative solution.
@@ -596,9 +595,9 @@ class TracerMixin:
         self,
         t: int,
         *args: Any,
-        trace: Optional[Union[bool, str, Sequence[str]]] = None,
+        trace: bool | str | Sequence[str] | None = None,
         reset: bool = False,
-        iteration: Optional[int] = None,
+        iteration: int | None = None,
         **kwargs: Any,
     ) -> None:
         """Evaluate the system of equations for the period at integer position `t` in the model's `span`.

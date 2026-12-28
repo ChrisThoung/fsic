@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 polars_support
 ==============
@@ -18,7 +17,6 @@ Reference:
 import polars as pl
 
 import fsic
-
 
 # Define the example model
 script = """

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 test_core
 =========
@@ -26,12 +25,12 @@ import keyword
 import math
 import sys
 import unittest
+from typing import ClassVar
 
 import numpy as np
 
-from fsic.exceptions import SolutionError
 import fsic
-
+from fsic.exceptions import SolutionError
 
 pandas_installed = True
 try:
@@ -720,7 +719,7 @@ class TestVectorContainer(unittest.TestCase):
             )
         )
 
-        container.replace_values(**{'B': 12, 'C': -1})
+        container.replace_values(B=12, C=-1)
 
         self.assertTrue(
             np.allclose(container.values, np.array([[5] * 20, [12] * 20, [-1] * 20]))
@@ -1597,7 +1596,7 @@ H = H[-1] + YD - C
         # Check that `PeriodIter` objects are reusable
         model = self.Model(
             [
-                '{}Q{}'.format(year, quarter)
+                f'{year}Q{quarter}'
                 for year in range(2000, 2005 + 1)
                 for quarter in range(1, 4 + 1)
             ]
@@ -1833,11 +1832,7 @@ class TestModelContainerMethods(unittest.TestCase):
     def test_getitem_by_name(self):
         # Test variable access by name
         model = self.Model(
-            [
-                '{}Q{}'.format(y, q)
-                for y in range(1990, 1995 + 1)
-                for q in range(1, 4 + 1)
-            ]
+            [f'{y}Q{q}' for y in range(1990, 1995 + 1) for q in range(1, 4 + 1)]
         )
         model.YD = np.arange(len(model.span))
 
@@ -1847,11 +1842,7 @@ class TestModelContainerMethods(unittest.TestCase):
         # Test that variable access raises a KeyError if the name isn't a model
         # variable
         model = self.Model(
-            [
-                '{}Q{}'.format(y, q)
-                for y in range(1990, 1995 + 1)
-                for q in range(1, 4 + 1)
-            ]
+            [f'{y}Q{q}' for y in range(1990, 1995 + 1) for q in range(1, 4 + 1)]
         )
         model.YD = np.arange(len(model.span))
 
@@ -1861,11 +1852,7 @@ class TestModelContainerMethods(unittest.TestCase):
     def test_getitem_by_name_and_index(self):
         # Test simultaneous variable and single period access
         model = self.Model(
-            [
-                '{}Q{}'.format(y, q)
-                for y in range(1990, 1995 + 1)
-                for q in range(1, 4 + 1)
-            ]
+            [f'{y}Q{q}' for y in range(1990, 1995 + 1) for q in range(1, 4 + 1)]
         )
         model.YD = np.arange(len(model.span))
 
@@ -1874,11 +1861,7 @@ class TestModelContainerMethods(unittest.TestCase):
     def test_getitem_by_name_and_slice_to(self):
         # Test simultaneous variable and slice access
         model = self.Model(
-            [
-                '{}Q{}'.format(y, q)
-                for y in range(1990, 1995 + 1)
-                for q in range(1, 4 + 1)
-            ]
+            [f'{y}Q{q}' for y in range(1990, 1995 + 1) for q in range(1, 4 + 1)]
         )
         model.YD = np.arange(len(model.span))
 
@@ -1887,11 +1870,7 @@ class TestModelContainerMethods(unittest.TestCase):
     def test_getitem_by_name_and_slice_from(self):
         # Test simultaneous variable and slice access
         model = self.Model(
-            [
-                '{}Q{}'.format(y, q)
-                for y in range(1990, 1995 + 1)
-                for q in range(1, 4 + 1)
-            ]
+            [f'{y}Q{q}' for y in range(1990, 1995 + 1) for q in range(1, 4 + 1)]
         )
         model.YD = np.arange(len(model.span))
 
@@ -1900,11 +1879,7 @@ class TestModelContainerMethods(unittest.TestCase):
     def test_getitem_by_name_and_slice_step(self):
         # Test simultaneous variable and slice access
         model = self.Model(
-            [
-                '{}Q{}'.format(y, q)
-                for y in range(1990, 1995 + 1)
-                for q in range(1, 4 + 1)
-            ]
+            [f'{y}Q{q}' for y in range(1990, 1995 + 1) for q in range(1, 4 + 1)]
         )
         model.YD = np.arange(len(model.span))
 
@@ -1914,11 +1889,7 @@ class TestModelContainerMethods(unittest.TestCase):
         # Test variable assignment by name, setting all elements to a single
         # value
         model = self.Model(
-            [
-                '{}Q{}'.format(y, q)
-                for y in range(1990, 1995 + 1)
-                for q in range(1, 4 + 1)
-            ]
+            [f'{y}Q{q}' for y in range(1990, 1995 + 1) for q in range(1, 4 + 1)]
         )
         model.YD = np.arange(len(model.span))
 
@@ -1930,11 +1901,7 @@ class TestModelContainerMethods(unittest.TestCase):
     def test_setitem_by_name_with_array(self):
         # Test variable assignment by name, replacing with a new array
         model = self.Model(
-            [
-                '{}Q{}'.format(y, q)
-                for y in range(1990, 1995 + 1)
-                for q in range(1, 4 + 1)
-            ]
+            [f'{y}Q{q}' for y in range(1990, 1995 + 1) for q in range(1, 4 + 1)]
         )
         model.YD = np.arange(len(model.span))
 
@@ -1944,11 +1911,7 @@ class TestModelContainerMethods(unittest.TestCase):
     def test_setitem_by_name_and_index(self):
         # Test variable assignment by name and single period
         model = self.Model(
-            [
-                '{}Q{}'.format(y, q)
-                for y in range(1990, 1995 + 1)
-                for q in range(1, 4 + 1)
-            ]
+            [f'{y}Q{q}' for y in range(1990, 1995 + 1) for q in range(1, 4 + 1)]
         )
         model.YD = np.arange(len(model.span))
 
@@ -1962,11 +1925,7 @@ class TestModelContainerMethods(unittest.TestCase):
     def test_setitem_by_name_and_slice_to(self):
         # Test variable assignment by name and slice
         model = self.Model(
-            [
-                '{}Q{}'.format(y, q)
-                for y in range(1990, 1995 + 1)
-                for q in range(1, 4 + 1)
-            ]
+            [f'{y}Q{q}' for y in range(1990, 1995 + 1) for q in range(1, 4 + 1)]
         )
         model.YD = np.arange(len(model.span))
 
@@ -1980,11 +1939,7 @@ class TestModelContainerMethods(unittest.TestCase):
     def test_setitem_by_name_and_slice_from(self):
         # Test variable assignment by name and slice
         model = self.Model(
-            [
-                '{}Q{}'.format(y, q)
-                for y in range(1990, 1995 + 1)
-                for q in range(1, 4 + 1)
-            ]
+            [f'{y}Q{q}' for y in range(1990, 1995 + 1) for q in range(1, 4 + 1)]
         )
         model.YD = np.arange(len(model.span))
 
@@ -1998,11 +1953,7 @@ class TestModelContainerMethods(unittest.TestCase):
     def test_setitem_dimension_error(self):
         # Test check for misaligned dimensions at assignment
         model = self.Model(
-            [
-                '{}Q{}'.format(y, q)
-                for y in range(1990, 1995 + 1)
-                for q in range(1, 4 + 1)
-            ]
+            [f'{y}Q{q}' for y in range(1990, 1995 + 1) for q in range(1, 4 + 1)]
         )
         model.YD = np.arange(len(model.span))
 
@@ -2082,7 +2033,7 @@ class TestModelContainerMethods(unittest.TestCase):
         self.assertTrue((model.status == '-').all())
         self.assertTrue((model.iterations == -1).all())
 
-        reindexed_model = model.reindex(range(0, 15 + 1))
+        reindexed_model = model.reindex(range(15 + 1))
         self.assertFalse(model.strict)
 
         self.assertEqual(reindexed_model.values.shape, (5, 16))
@@ -2119,7 +2070,7 @@ class TestModelContainerMethods(unittest.TestCase):
         self.assertTrue((model.status == '-').all())
         self.assertTrue((model.iterations == -1).all())
 
-        reindexed_model = model.reindex(range(0, 15 + 1))
+        reindexed_model = model.reindex(range(15 + 1))
         self.assertTrue(model.strict)
 
         self.assertEqual(reindexed_model.values.shape, (5, 16))
@@ -2572,11 +2523,11 @@ self.T[t] = self.theta[t] * self.Y[t]
 
         def converter(symbol):
             lhs, rhs = map(str.strip, symbol.code.split('=', maxsplit=1))
-            return """\
-# {}
-_ = {}
+            return f"""\
+# {symbol.equation}
+_ = {rhs}
 if np.isfinite(_):
-    {} = _""".format(symbol.equation, rhs, lhs)
+    {lhs} = _"""
 
         code = fsic.build_model(symbols, converter=converter).CODE
         self.assertEqual(code, expected)
@@ -3266,17 +3217,17 @@ H = H[-1] + YD - C
     def setUp(self):
         def custom_converter(symbol):
             lhs, _ = map(str.strip, symbol.code.split('=', maxsplit=1))
-            return """\
-# {}
+            return f"""\
+# {symbol.equation}
 with warnings.catch_warnings():
     warnings.simplefilter('error')
 
     try:
-        {}
+        {symbol.code}
 
     except RuntimeWarning:
         if errors == 'raise':
-            {} = np.nan
+            {lhs} = np.nan
             self.status[t] = 'E'
             self.iterations[t] = iteration
 
@@ -3286,19 +3237,17 @@ with warnings.catch_warnings():
                 .format(iteration, self.span[t], t))
 
         elif errors == 'skip':
-            {} = np.nan
+            {lhs} = np.nan
             return
 
         elif errors == 'ignore':
-            {} = np.nan
+            {lhs} = np.nan
 
         elif errors == 'replace':
-            {} = 0
+            {lhs} = 0
 
         else:
-            raise ValueError('Invalid `errors` argument: {{}}'.format(errors))""".format(
-                symbol.equation, symbol.code, lhs, lhs, lhs, lhs
-            )
+            raise ValueError('Invalid `errors` argument: {{}}'.format(errors))"""
 
         self.Model = fsic.build_model(self.SYMBOLS, converter=custom_converter)
 
@@ -3428,17 +3377,17 @@ class TestCustomOverrides(unittest.TestCase):
     class RegularModel(fsic.BaseModel):
         """Standard model setup as produced by `fsic` `parse_model()` and `build_model()`."""
 
-        ENDOGENOUS = ['G', 'C', 'YD', 'H', 'Y', 'T']
-        EXOGENOUS = ['G_bar']
+        ENDOGENOUS: ClassVar[list[str]] = ['G', 'C', 'YD', 'H', 'Y', 'T']
+        EXOGENOUS: ClassVar[list[str]] = ['G_bar']
 
-        PARAMETERS = ['alpha_1', 'alpha_2', 'theta']
-        ERRORS = []
+        PARAMETERS: ClassVar[list[str]] = ['alpha_1', 'alpha_2', 'theta']
+        ERRORS: ClassVar[list[str]] = []
 
         NAMES = ENDOGENOUS + EXOGENOUS + PARAMETERS + ERRORS
         CHECK = ENDOGENOUS
 
-        LAGS = 1
-        LEADS = 0
+        LAGS: int = 1
+        LEADS: int = 0
 
         def _evaluate(self, t: int, *, errors='raise', iteration=None, **kwargs):
             # G[t] = G_bar[t]
@@ -3464,17 +3413,17 @@ class TestCustomOverrides(unittest.TestCase):
     class BeforeModel(fsic.BaseModel):
         """Variant on `RegularModel` but with an over-riding `solve_t_before()` method."""
 
-        ENDOGENOUS = ['G', 'C', 'YD', 'H', 'Y', 'T']
-        EXOGENOUS = ['G_bar']
+        ENDOGENOUS: ClassVar[list[str]] = ['G', 'C', 'YD', 'H', 'Y', 'T']
+        EXOGENOUS: ClassVar[list[str]] = ['G_bar']
 
-        PARAMETERS = ['alpha_1', 'alpha_2', 'theta']
-        ERRORS = []
+        PARAMETERS: ClassVar[list[str]] = ['alpha_1', 'alpha_2', 'theta']
+        ERRORS: ClassVar[list[str]] = []
 
         NAMES = ENDOGENOUS + EXOGENOUS + PARAMETERS + ERRORS
         CHECK = ENDOGENOUS
 
-        LAGS = 1
-        LEADS = 0
+        LAGS: int = 1
+        LEADS: int = 0
 
         def solve_t_before(self, t, *args, **kwargs):
             # G[t] = G_bar[t]
@@ -3501,17 +3450,17 @@ class TestCustomOverrides(unittest.TestCase):
     class AfterModel(fsic.BaseModel):
         """Variant on `RegularModel` but with an over-riding `solve_t_after()` method."""
 
-        ENDOGENOUS = ['G', 'C', 'YD', 'H', 'Y', 'T']
-        EXOGENOUS = ['G_bar']
+        ENDOGENOUS: ClassVar[list[str]] = ['G', 'C', 'YD', 'H', 'Y', 'T']
+        EXOGENOUS: ClassVar[list[str]] = ['G_bar']
 
-        PARAMETERS = ['alpha_1', 'alpha_2', 'theta']
-        ERRORS = []
+        PARAMETERS: ClassVar[list[str]] = ['alpha_1', 'alpha_2', 'theta']
+        ERRORS: ClassVar[list[str]] = []
 
         NAMES = ENDOGENOUS + EXOGENOUS + PARAMETERS + ERRORS
         CHECK = ENDOGENOUS
 
-        LAGS = 1
-        LEADS = 0
+        LAGS: int = 1
+        LEADS: int = 0
 
         def solve_t_after(self, t, *args, **kwargs):
             # H[t] = H[t-1] + YD[t] - C[t]
@@ -3538,17 +3487,17 @@ class TestCustomOverrides(unittest.TestCase):
     class BeforeAndAfterModel(fsic.BaseModel):
         """Variant on `RegularModel` but with over-riding `solve_t_before()` and `solve_t_after()` methods."""
 
-        ENDOGENOUS = ['G', 'C', 'YD', 'H', 'Y', 'T']
-        EXOGENOUS = ['G_bar']
+        ENDOGENOUS: ClassVar[list[str]] = ['G', 'C', 'YD', 'H', 'Y', 'T']
+        EXOGENOUS: ClassVar[list[str]] = ['G_bar']
 
-        PARAMETERS = ['alpha_1', 'alpha_2', 'theta']
-        ERRORS = []
+        PARAMETERS: ClassVar[list[str]] = ['alpha_1', 'alpha_2', 'theta']
+        ERRORS: ClassVar[list[str]] = []
 
         NAMES = ENDOGENOUS + EXOGENOUS + PARAMETERS + ERRORS
         CHECK = ENDOGENOUS
 
-        LAGS = 1
-        LEADS = 0
+        LAGS: int = 1
+        LEADS: int = 0
 
         def solve_t_before(self, t, *args, **kwargs):
             # G[t] = G_bar[t]
@@ -3693,17 +3642,21 @@ Y = GVA + TSP
         # Check that the parser catches attempts to use reserved Python
         # keywords as endogenous variable names in a model
         for name in keyword.kwlist:
-            with self.subTest(name=name):
-                with self.assertRaises(fsic.exceptions.ParserError):
-                    fsic.parse_model('{} = 0'.format(name))
+            with (
+                self.subTest(name=name),
+                self.assertRaises(fsic.exceptions.ParserError),
+            ):
+                fsic.parse_model(f'{name} = 0')
 
     def test_keywords_as_variables_rhs(self):
         # Check that the parser catches attempts to use reserved Python
         # keywords as exogenous variable names in a model
         for name in keyword.kwlist:
-            with self.subTest(name=name):
-                with self.assertRaises(fsic.exceptions.ParserError):
-                    fsic.parse_model('X = {}[-1]'.format(name))
+            with (
+                self.subTest(name=name),
+                self.assertRaises(fsic.exceptions.ParserError),
+            ):
+                fsic.parse_model(f'X = {name}[-1]')
 
 
 class TestBuildErrors(unittest.TestCase):
@@ -4303,7 +4256,7 @@ class TestLinkerCopy(unittest.TestCase):
     SYMBOLS = fsic.parse_model('Y = C + I + G + X - M')
 
     class Linker(fsic.BaseLinker):
-        ENDOGENOUS = ['X', 'M', 'NX']
+        ENDOGENOUS: ClassVar[list[str]] = ['X', 'M', 'NX']
         NAMES = ENDOGENOUS
         CHECK = ENDOGENOUS
 

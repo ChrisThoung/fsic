@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 sraffian_supermultiplier_model
 ==============================
@@ -21,13 +20,12 @@ References:
     https://macrosimulation.org/a_sraffian_supermultiplier_model
 """
 
-from typing import List, NamedTuple
+from typing import NamedTuple
 
 import matplotlib.pyplot as plt
 import networkx as nx
 
 import fsic
-
 
 SCRIPT = """
 # 1. Profit rate
@@ -127,9 +125,9 @@ if __name__ == '__main__':
 
     # Settings to display the variables (nodes) of the model (graph)
     class NodeSetting(NamedTuple):
-        position: List[float]
-        label: List[str]
-        colour: List[str]
+        position: list[float]
+        label: list[str]
+        colour: list[str]
 
     node_settings = {
         'c[t]':     NodeSetting([2.25, 2.25], r'$c_t$',       '#FF992E'),
