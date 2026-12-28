@@ -3,7 +3,7 @@ help :
 
 .PHONY: test
 test :
-	pytest -x -v --cache-clear --cov=fsic --cov-branch && coverage report -m && coverage html
+	pytest -x -v -n auto --dist loadscope --cache-clear --cov=fsic --cov-branch && coverage report -m && coverage html
 
 .PHONY: sandbox
 sandbox :
